@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zane Stories Doctrine — How Stories Sell, and Where They Fit</title>
+<style>
+  :root{
+    --bg:#0e1117; --panel:#161b24; --panel2:#1c2330; --border:#2a3342;
+    --text:#dce3ee; --dim:#93a0b4; --faint:#6b7688;
+    --accent:#e8b84b; --green:#4ec27a; --red:#e06c6c; --blue:#5aa2e8; --purple:#a98be8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.68 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding:0 0 90px}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 28px}
+  header{border-bottom:1px solid var(--border);padding:44px 0 28px;margin-bottom:30px;background:linear-gradient(180deg,#131824 0%,var(--bg) 100%)}
+  h1{font-size:30px;line-height:1.25;margin:0 0 10px}
+  .sub{color:var(--dim);font-size:15px;max-width:840px}
+  h2{font-size:22px;margin:54px 0 6px;padding-top:20px;border-top:1px solid var(--border);color:var(--accent)}
+  h2 .n{color:var(--faint);font-weight:400;font-size:16px;margin-right:6px}
+  h3{font-size:17px;margin:26px 0 8px;color:var(--text)}
+  .lede{color:var(--dim);font-size:15px;margin:2px 0 14px;max-width:860px}
+  p{margin:10px 0;max-width:880px}
+  ul,ol{margin:8px 0 14px;padding-left:24px;max-width:880px}
+  li{margin:6px 0}
+  strong{color:#fff}
+  em{color:#c8d2e0}
+  .tldr{background:var(--panel);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:8px;padding:8px 24px 20px;margin:22px 0}
+  .tldr h2{border:none;margin:12px 0 4px;padding:0;font-size:18px;color:var(--accent)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:16px 20px}
+  .card h3{margin-top:0}
+  .adopt{border-left:4px solid var(--green)}
+  .reject{border-left:4px solid var(--red)}
+  .test{border-left:4px solid var(--blue)}
+  table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14.5px}
+  th{color:var(--faint);text-align:left;font-weight:600;text-transform:uppercase;font-size:11.5px;letter-spacing:.06em;padding:8px 10px;border-bottom:2px solid var(--border)}
+  td{padding:10px 10px;border-bottom:1px solid #212938;vertical-align:top}
+  tr:hover td{background:#181f2b}
+  .tablewrap{overflow-x:auto}
+  .num{color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .badge{display:inline-block;padding:1px 9px;border-radius:20px;font-size:11.5px;font-weight:700;letter-spacing:.04em;white-space:nowrap}
+  .b-hi{background:#173123;color:#7ed6a2;border:1px solid #2a5c40}
+  .b-med{background:#2b2f1c;color:#d8d073;border:1px solid #55521f}
+  .b-low{background:#252a33;color:#8b96a8;border:1px solid #39424f}
+  .b-hold{background:#33212335;color:#e08b8b;border:1px solid #5c3232}
+  q,blockquote{color:#c9d3e1;font-style:italic}
+  blockquote{border-left:3px solid var(--purple);margin:14px 0;padding:6px 18px;background:var(--panel);border-radius:0 6px 6px 0;max-width:860px}
+  blockquote .who{display:block;color:var(--faint);font-style:normal;font-size:13px;margin-top:4px}
+  code{background:var(--panel2);padding:1px 7px;border-radius:4px;font-size:13.5px;color:#c7d5ea}
+  .dim{color:var(--dim)}
+  .small{font-size:13.5px}
+  .callout{background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;margin:16px 0;max-width:880px}
+  .warn{border-left:4px solid var(--red)}
+  .good{border-left:4px solid var(--green)}
+  .money{border-left:4px solid var(--accent)}
+  details{background:var(--panel);border:1px solid var(--border);border-radius:8px;margin:12px 0;max-width:880px}
+  details summary{cursor:pointer;padding:13px 18px;font-weight:600;color:var(--text);list-style:none;position:relative;user-select:none;font-size:15px}
+  details summary::-webkit-details-marker{display:none}
+  details summary::before{content:"▶";color:var(--accent);font-size:10px;margin-right:11px;display:inline-block;transition:transform .15s;vertical-align:middle}
+  details[open] summary::before{transform:rotate(90deg)}
+  details summary:hover{color:#fff}
+  details summary .tag{color:var(--faint);font-weight:400;font-size:13px}
+  details .bd{padding:2px 20px 16px;border-top:1px solid var(--border)}
+  details .bd>*:first-child{margin-top:12px}
+  details .bd p, details .bd li{max-width:820px}
+  .toc{columns:2;column-gap:32px;font-size:14.5px;margin-top:10px}
+  .toc a{color:var(--blue);text-decoration:none}
+  .toc a:hover{text-decoration:underline}
+  @media(max-width:700px){.toc{columns:1}}
+  .footnote{color:var(--faint);font-size:13px;margin-top:48px;border-top:1px solid var(--border);padding-top:16px}
+  hr{border:none;border-top:1px solid var(--border);margin:22px 0}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Zane Stories Doctrine — how Stories sell, and where they fit</h1>
+  <div class="sub">Everything we know about Instagram Stories, in one place · 7 sources merged: Maria Wendt · Brock Johnson · Brian Mark · Anna Khanna (researched) · our fresh-verified 2026 mechanics · 2 Kimi deep-research reports (selling + market research) · 10 July 2026 · this is the deep companion to playbook §9. Click any <span style="color:var(--accent)">▶ toggle</span> for detail.</div>
+</div></header>
+<div class="wrap">
+
+<div class="tldr">
+<div class="dim small" style="margin-top:14px;letter-spacing:.06em;text-transform:uppercase;font-size:11.5px">TL;DR — Stories in five ideas</div>
+
+<h2>1 · Where Stories fit: they're the closing room, not the front door</h2>
+<p>Stories reach almost only people who already follow you — but those people are the warmest slice of the whole audience. In 2026 Stories take up <span class="num">38.4%</span> of all time spent on Instagram, more than feed and reels combined. The machine's division of labor: <strong>reels bring strangers in → the grid turns them into followers → Stories turn followers into buyers — and tell us what to build next.</strong> Maria's rule survives every check: story viewers are the super-buyers; sell there without apology. Brian Mark claims ~60% of his clients sign through Stories. And posting Stories on the same day as reels roughly doubles Story reach (11.4% → 22.8% of followers).</p>
+
+<h2>2 · One mechanical decision beats everything else: keyword replies, not link stickers</h2>
+<p>A link sticker gets tapped by <span class="num">0.5–3%</span> of viewers. A "reply GUIDE and I'll send it" story converts <span class="num">6–9× better</span> end-to-end — the reply lands in the DM inbox (opened 80–90% within the hour), the automated message carries the link, and a person who typed a word has already leaned in. Every Story CTA routes into the DM pipe — the same ManyChat + qualifying bot you already approved. Replies are also DMs received, which the algorithm independently rewards. Link stickers stay as backup (no follower gate anymore) and in Highlights, where they don't expire.</p>
+<details><summary>The numbers side by side <span class="tag">why this is not close</span></summary>
+<div class="bd">
+<ul>
+<li>Link sticker click-through: 0.5–2.5% typical, 3–8% with a strong offer fit, 10–15% ceiling on flash sales.</li>
+<li>Reply-keyword path: 5–15% of viewers reply → the auto-DM opens at 35–65% → 12–28% click the link inside the DM → click-to-purchase runs ~3–5× higher than from a cold page.</li>
+<li>A poll placed one slide before the CTA ("Ready to fix this? Yes / Not yet") lifts conversion another 30–50% — the tap warms up the reply gesture and segments the audience for free.</li>
+<li>The DM also outlives the story: the link sits in her inbox permanently; the sticker dies in 24 hours.</li>
+<li class="dim small">Source caution: these are automation-vendor numbers (CreatorFlow, CreatorLane) — motivated sources. Trust the magnitude and the direction, not the decimals.</li>
+</ul>
+</div></details>
+
+<h2>3 · Selling: a 5-frame architecture, a 70/20/10 week, and slides that don't collapse</h2>
+<p>Three independent 2026 frameworks converge on the same sell-sequence shape: <strong>hook → value → proof → offer → CTA</strong>, in 5–7 frames. The big datasets (5M stories, 941k stories, 20k stories) agree: 80% of viewers survive past frame 5, reach doesn't collapse with longer trays, and 3–7 slides is the engagement sweet spot. The weekly ratio that keeps trust: <strong>~70% value, 20% engagement, 10% selling</strong> — concentrated into 1–2 sell days rather than smeared everywhere. Full slide-by-slide scripts for the $27 ebook launch are in §3.</p>
+
+<h2>4 · The research engine: stickers turn followers into the product roadmap</h2>
+<p>This is the part you asked to expand, and it's the strongest material in both Kimi reports. Question stickers collect <strong>her exact words</strong> — the phrases that become reel hooks, email subjects, the ebook's title, and product #2. The math at Zane's size: ~2,000–3,500 story views/day → a good question sticker returns <span class="num">100–300 written answers</span> — the minimum viable dataset for real voice-of-customer work in a single story. The method for a sensitive audience: <strong>permission first, indirect questions, third-person framing</strong> — "what's the hardest part about starting over?" gets the same data as "are you divorced?" without forcing a confession. Full framework, honest-privacy rules, and the weekly 30-minute workflow in §5.</p>
+
+<h2>5 · What got rejected or corrected along the way</h2>
+<p>Verification did real work here: Brian Mark's delete-all-post-one hack is <strong>refuted</strong> (the algorithm change it exploited was removed in Sept 2025); Brock's "second story drops the first's views" is outdated for the same reason; Kimi's suggested scarcity plays ("first 20 buyers — X spots left") are <strong>banned</strong> under the no-fake-urgency law (the honest price-rise countdown is the only clock we use); Anna Khanna's £27 course: skip — templates of frameworks we already hold, flagged by her own reviewers as weak for faceless brands. And nothing needs buying: every framework in this doctrine came from free sources plus courses we already extracted.</p>
+</div>
+
+<h2 id="toc" style="border-top:none;padding-top:8px">Contents</h2>
+<div class="toc">
+  <a href="#fit">1 · Where Stories fit in the machine</a><br>
+  <a href="#mech">2 · Mechanics, verified (July 2026)</a><br>
+  <a href="#sell">3 · Selling: sequences, week shape, launch plan</a><br>
+  <a href="#research">4 · The research engine: mining real problems</a><br>
+  <a href="#faceless">5 · Faceless specifics: what works without a face</a><br>
+  <a href="#reject">6 · Rejected, corrected, and credibility notes</a><br>
+  <a href="#ops">7 · The Zane operating plan (daily · weekly · launch)</a><br>
+  <a href="#buy">8 · Buy verdicts + where the files live</a>
+</div>
+
+<h2 id="fit"><span class="n">1 ·</span> Where Stories fit in the machine</h2>
+<p class="lede">One picture: the playbook's four-stage map, with Stories doing two jobs on the warm side of it.</p>
+<p><strong>Reels and trial reels</strong> reach strangers. <strong>The grid and profile</strong> convert a visitor into a follower. <strong>Stories</strong> then do the two jobs nothing else can: (1) they <em>convert</em> — the ~10–25% of followers who tap through stories daily are the most bought-in people the account has, the ones Maria calls super-buyers and Brian Mark credits with 60% of his signed clients; and (2) they <em>listen</em> — stickers are the only surface where the audience tells you, in writing, in their own words, what hurts and what they want. That second job feeds everything upstream: reel hooks, email topics, the ebook's title, product #2.</p>
+<p>Two structural facts anchor the whole doctrine: Stories are now <span class="num">38.4%</span> of all Instagram time — the single biggest surface — and posting Stories the same day as reels roughly <strong>doubles story reach</strong> (11.4% → 22.8% of followers). Since Zane posts reels daily, the doubling condition is permanently on.</p>
+
+<h2 id="mech"><span class="n">2 ·</span> Mechanics, verified (July 2026)</h2>
+<div class="tablewrap"><table>
+<tr><th>Fact</th><th>Detail</th><th>Confidence</th></tr>
+<tr><td><strong>Multi-story penalty removed</strong> (~Sept 2025, Mosseri)</td><td>More slides no longer suppress earlier ones. Kills the delete-isolate hack and the "2nd story drops views" rule.</td><td class="num">HIGH — 3 indep. sources</td></tr>
+<tr><td><strong>Reach climbs with tray length</strong></td><td>5M-story dataset: reach peaks around slide 13; exit rate <em>falls</em> from 23.8% (slide 1) to 12.5% (slide 15). Long trays aren't punished — weak slides are.</td><td class="num">HIGH — large dataset</td></tr>
+<tr><td><strong>3–7 slides = engagement sweet spot</strong></td><td>941k-story brand study; Buffer's 20k-story study says ~7 ideal. 80% of viewers survive past slide 5.</td><td class="num">HIGH</td></tr>
+<tr><td><strong>Completion favors 4–5 stories/day</strong></td><td>Accounts posting 30+/week showed highest completion rates (Dash Social). Our bracket (10k–50k) averages ~1/day — showing up daily already beats the norm.</td><td class="num">MED-HIGH</td></tr>
+<tr><td><strong>Keyword reply ≫ link sticker</strong></td><td>6–9× end-to-end (see TL;DR #2 toggle). Poll-before-CTA adds 30–50%.</td><td class="num">MED — vendor-sourced magnitudes</td></tr>
+<tr><td><strong>Interactive stickers lift views</strong></td><td>1 sticker ≈ 1.2–1.4× views; 2–3 ≈ 1.6–2.1×; 4+ reads as spam. Put stickers on frames 2–3, never frame 1 (hook first).</td><td class="num">MED</td></tr>
+<tr><td><strong>Per-slide timing</strong></td><td>Photo slides auto-advance ~7s; a music sticker stretches a photo slide to 15s — useful for text-heavy slides a 45-year-old actually reads. 5–10s is the completion sweet spot; our audience reads slower — use the 10–15s end.</td><td class="num">MED</td></tr>
+<tr><td><strong>Evening posting</strong></td><td>7–9pm is the peak window for women 35+ (multiple sources; cheap to verify against our own Insights).</td><td class="num">MED — verify locally</td></tr>
+<tr><td><strong>Link stickers: no follower gate</strong></td><td>Any account can use them since the 10k swipe-up gate died. Backup CTA + Highlights only.</td><td class="num">HIGH</td></tr>
+</table></div>
+
+<h2 id="sell"><span class="n">3 ·</span> Selling: sequences, week shape, launch plan</h2>
+<p class="lede">Three independent 2026 frameworks (Wheeler, ContentsPilot, CreatorFlow) converge on the same architecture — and it's compatible with everything Maria, Brock, and Brian taught. Scripts below are shaped for the $27 guide; every line still passes the 8 laws before it ships.</p>
+
+<h3>3.1 The 5-frame sell sequence (the workhorse)</h3>
+<div class="step">
+<ol>
+<li><strong>Identity filter (hook).</strong> Text-only slide that names her reality — no product. <em>"If the evenings are still the hardest part, this one's for you."</em> Plain block text; ~8% bail here if it's weak, and everyone who stays is leaning in.</li>
+<li><strong>Pattern interrupt (value).</strong> One concrete insight that challenges an assumption. <em>"Everyone says time fixes it. What actually fixes it is having somewhere to put the hours."</em> One idea, one slide.</li>
+<li><strong>Soft proof.</strong> A real reader's words (name stripped), or a peek inside the guide — a real page, a checklist corner. Specific beats general: <em>"One reader started with the page-12 plan on a Sunday."</em> Never invented, ever.</li>
+<li><strong>Soft offer (the bridge).</strong> Now the guide, framed by the problem: <em>"This is why the guide exists — the first 30 days, one day at a time. $27."</em> Price said plainly on this slide.</li>
+<li><strong>Direct CTA (the close).</strong> <em>"Want it? Reply GUIDE and it comes straight to you."</em> The reply fires ManyChat → link in her inbox. Optional upgrade: put a two-option poll on frame 4 ("Ready? · Not yet") — the warm tap lifts frame-5 replies 30–50%.</li>
+</ol>
+</div>
+
+<h3>3.2 The 3-frame teaser (for reel-day traffic)</h3>
+<p>Reel viewers arriving at the story tray are colder and less patient — compress: (1) tease — <em>"I made something for everyone who saw today's reel."</em> (2) proof — one reader line or a page peek. (3) CTA — <em>"Reply GUIDE — $27, comes right to you."</em> Runs same-day with each launch reel; the 2–4× reply lift over a lone CTA slide comes from the tiny build-up.</p>
+
+<h3>3.3 The week shape: 70 / 20 / 10</h3>
+<p>Across a normal week: ~70% value slides, ~20% engagement (stickers, polls, question boxes), ~10% selling — and the selling <strong>concentrated into 1–2 days</strong> (Thu–Fri tested best for weekend buying) rather than a daily drip of pitch slides. Inside any single sell sequence, keep ~2 value frames per ask frame. Maria's "never nurture on stories" and this ratio coexist: the nurturing IS the 70% — the pitch, when it comes, is direct and unapologetic.</p>
+
+<details><summary>The 14-day ebook launch plan, day by day <span class="tag">pre-launch → launch → late buyers</span></summary>
+<div class="bd">
+<p><strong>Days 1–3 — value only.</strong> 3–5 slides/day on the guide's topic (tips, one-idea slides), 1–2 stickers/day doing double duty as research. No selling.</p>
+<p><strong>Days 4–5 — soft proof.</strong> Behind-the-scenes of the guide: a page being edited, what almost got cut and why, early reader words if any exist. Curiosity, no pitch.</p>
+<p><strong>Days 6–7 — teaser.</strong> "Thursday, something I've been building for weeks goes live." Countdown sticker in the last 48h — counting to a real launch, the only honest clock we have. (The price genuinely rises the day after launch; that rise is the whole urgency story.)</p>
+<p><strong>Day 8 — launch day, the big tray (7–10 slides):</strong> announcement → why it exists ("this kept coming up in your answers") → contents peek → what's inside as outcomes → price slide ($27, plainly) → the $12 worksheet bump mentioned once → <strong>reply-GUIDE CTA</strong> → "Ready?" poll → questions welcome → link-in-bio fallback. First launch reel posts the same day; its 3-frame teaser runs on top.</p>
+<p><strong>Days 9–10 — proof push + FAQ.</strong> Real buyer words as they arrive (stripped names); answer the two most-asked questions as slides. Launch reels 2–4 land these days with same-day teasers.</p>
+<p><strong>Days 11–12 — taper.</strong> 3–5 slides, value-heavy, one soft reminder a day.</p>
+<p><strong>Days 13–14 — honest last call.</strong> "Price goes up tomorrow night. Plain fact, no timer theatrics." Final reel out; last 3-frame teaser.</p>
+<p class="small dim">Illustrative benchmarks at 15k followers (vendor math, wide error bars): ~2,000–3,500 story views/day → 5–15% reply on sell days → double-digit daily sales in the launch window is the realistic middle. Judge against the 3–6 month window, not day 3.</p>
+</div></details>
+
+<h2 id="research"><span class="n">4 ·</span> The research engine: mining real problems</h2>
+<p class="lede">The expanded section you asked for. Stickers are the only tool that returns the audience's own words at scale, privately enough that a hurting 45-year-old will actually type the truth.</p>
+
+<h3>4.1 The sticker toolkit, ranked for research</h3>
+<div class="tablewrap"><table>
+<tr><th>Sticker</th><th>Response rate</th><th>What it's for</th><th>Zane example</th></tr>
+<tr><td><strong>Poll</strong> (2 options)</td><td class="num">18–25% of viewers</td><td>Validate an assumption fast; qualify urgency</td><td>"Have you tried to fix the Sunday problem before? · Tried everything · Don't know where to start"</td></tr>
+<tr><td><strong>Question box</strong></td><td class="num">5–12%</td><td>THE tool — verbatim language, unknown pains</td><td>"What's the hardest hour of your week? Be specific — I read every answer."</td></tr>
+<tr><td><strong>Quiz</strong></td><td class="num">12–18%</td><td>Segment; teach while asking</td><td>"What keeps most women stuck longest? A· the money B· the loneliness C· the identity D· the fear"</td></tr>
+<tr><td><strong>Slider</strong></td><td class="num">8–15%</td><td>Intensity read; low-stakes warm-up</td><td>"How heavy was this week?" (slider emoji is Instagram's UI, not Zane's copy — body text stays emoji-free)</td></tr>
+</table></div>
+<p><strong>The math at Zane's size:</strong> ~2,000–3,500 story views/day → one good question box returns <span class="num">100–300 written answers</span> — the minimum viable voice-of-customer dataset, in one story. Sub-10k accounts get proportionally more (35% higher story reach); at 15k we're just past the sweetest spot but still deep in the high-intimacy zone where asking reads as genuine curiosity, not market research.</p>
+
+<h3>4.2 Asking hard questions kindly — the framework</h3>
+<ol>
+<li><strong>Permission first.</strong> One slide before any question: <em>"Can I ask you something real today? I want the next things I make to actually help. Only I see the answers, and if I ever share one, your name never shows."</em> — That last line is the honest version of the "safe space" framing: question stickers are NOT anonymous to the account owner, but names are stripped if an answer is shared. We say exactly that, because a half-true privacy promise to this audience would be the most expensive lie we could tell.</li>
+<li><strong>Indirect over direct.</strong> The universal question gets the same data as the invasive one: never "are you divorced?" — always "what's the hardest part about starting over that nobody talks about?" Never "do you have low self-esteem?" — "when did you stop feeling like the main character in your own life?"</li>
+<li><strong>Third-person for the rawest topics.</strong> <em>"A reader asked me to ask you: what do you wish someone had told her in her first month alone?"</em> People hand a "friend" the advice they'd never confess needing themselves — same data, zero forced confession.</li>
+<li><strong>Close the loop.</strong> Within 48h, share the aggregate back: <em>"Two hundred of you answered. The most common line, word for word: 'I don't know who I am anymore.' You're not the only one. Next week I'll show what helped."</em> This is what turns a survey into a relationship — and it doubles as proof content.</li>
+<li><strong>Red lines.</strong> Never "what's wrong with you" energy; never pressure-framing ("aren't you over it yet?"); never quote an individual without asking; crisis language in any answer routes to the human + 988, same floor as the DMs.</li>
+</ol>
+
+<h3>4.3 From answers to money: the 30-minute weekly loop</h3>
+<div class="step">
+<ol>
+<li><strong>Monday evening (7–9pm):</strong> post the 3-story research arc — permission slide → poll → question box. Reply personally to the first 10–15 answers (the human does this — it trains the audience that answering gets seen).</li>
+<li><strong>Tuesday:</strong> export answers (ManyChat's story-reply automation can capture them automatically alongside the responder handle); Claude clusters into themes: pain / desire / objection.</li>
+<li><strong>Rest of week:</strong> the top verbatim phrase becomes a reel hook; the #1 theme becomes an email; recurring clusters stack toward product #2's problem statement. Her words, not ours — "I keep shrinking myself so everyone else is comfortable" outsells anything a copywriter invents.</li>
+<li><strong>Monthly:</strong> the theme tally is the product roadmap. When one pain crosses ~30% of all answers, it's a validated product topic (the same loop that produced our ebook shortlist: first 30 days alone · the money conversation · the Sunday problem).</li>
+</ol>
+</div>
+<p class="small dim">Validation shortcut when a product idea firms up (Stan Store's 3-question test, DM version): "I'm making something new — if I DM you 3 quick questions, reply YES." Then: what would this solve for you · how much does it hurt, 1–10 · what have you tried. 3+ of 10 at pain ≥7 with failed past attempts = validated. Private, kind, and it feeds the qualifying bot's warm list.</p>
+
+<h2 id="faceless"><span class="n">5 ·</span> Faceless specifics: what works without a face</h2>
+<ul>
+<li><strong>Text-first slides win.</strong> High-contrast block text (white/black) beats busy graphics — "not trying to be cute" reads as confidence. 60% of users watch with sound off; text needs no permission. This is Brock's STD format generalized: our default story is a text slide.</li>
+<li><strong>Proof without a person:</strong> stripped-name reader messages, page peeks, before/after framings ("week one looked like this → week four looked like this" in her words). Faceless accounts in the motivation/education lane actually run ~34% <em>higher</em> engagement than face-led micro-influencers — the lack of a face is a feature here, not a handicap.</li>
+<li><strong>Stickers replace charisma.</strong> Interactive elements give the two-way feeling a face normally provides — the +52% retention stat for interactive stories is the faceless account's substitute for on-camera energy.</li>
+<li><strong>Voiceover is the exception, not the rule:</strong> text for daily stories; Zane's voice (the avatar's voiceover) for the two moments that deserve weight — launch morning and the honest last call.</li>
+<li><strong>Consistent visual identity carries the trust:</strong> same fonts, same block style, the niche-coded imagery (2am kitchen, dawn mug) — recognizable in the first half-second of a slide.</li>
+</ul>
+
+<h2 id="reject"><span class="n">6 ·</span> Rejected, corrected, and credibility notes</h2>
+<ul>
+<li><strong>Refuted:</strong> the delete-all-post-one isolation hack (mechanism removed Sept 2025; zero independent evidence even before that). <strong>Outdated:</strong> "your 2nd story drops the 1st's views" — same platform change. Both were merged into the playbook earlier and have been corrected there.</li>
+<li><strong>Banned regardless of effectiveness:</strong> invented scarcity from the Kimi playbook — "first 20 buyers get X," "N spots left" — unless literally true. Our only clock is the real price rise. Also banned: the "safe space, just for me" framing <em>without</em> the honest caveat (see §4.2 — we say the true version).</li>
+<li><strong>Adapted:</strong> Kimi's "capture the email inside the DM" suggestion stays optional — our default remains email capture at checkout/quiz (decided in the playbook's landing-page ruling); revisit only if checkout capture underperforms. The "TALK → AI listener" automation becomes "TALK → human follows up" — an AI 'good listener' for this audience crosses the support line the owner decision kept.</li>
+<li><strong>Credibility ladder for this doc's numbers:</strong> platform changes + big datasets (5M/941k/20k stories) = HIGH · sticker response rates and reply-vs-link conversion = MEDIUM (automation vendors measuring their own product) · both Kimi case studies ("47 responses → $27 ebook", "$9,259 launch") are <strong>explicitly reconstructed composites, not verified accounts</strong> — use them as shape, never as forecasts.</li>
+</ul>
+
+<h2 id="ops"><span class="n">7 ·</span> The Zane operating plan</h2>
+<div class="tablewrap"><table>
+<tr><th>Rhythm</th><th>What happens</th></tr>
+<tr><td><strong>Daily</strong></td><td>3–5 slides, evening-weighted: one kitchen-table truth (text block) · one proof or behind-the-scenes slide · one sticker (rotate poll / question / quiz / slider) · sell slide only on sell days. At least one sticker sits on frame 2–3, never frame 1.</td></tr>
+<tr><td><strong>Weekly</strong></td><td>Monday research arc (permission → poll → question box) · Tuesday Claude clustering → hooks/emails · Thu–Fri = the week's 1–2 sell sequences (5-frame architecture) · 70/20/10 held across the week · close the loop on last week's answers.</td></tr>
+<tr><td><strong>Launch (per product)</strong></td><td>The 14-day plan in §3: 3 value days → 2 proof days → 2 teaser days (real countdown) → launch tray (7–10 slides) → proof/FAQ days with the reels → taper → honest last call. Every reel gets its same-day 3-frame teaser.</td></tr>
+<tr><td><strong>Always</strong></td><td>Reply-keyword CTAs (GUIDE) over link stickers · every reply lands in the approved ManyChat pipe (disclosure + crisis floor) · grade-5 sweep on every slide · no emojis in Zane's copy (Instagram's own sticker UI excepted) · disclosed AI everywhere · names stripped from any shared answer.</td></tr>
+</table></div>
+<div class="callout good"><strong>Dependencies, stated plainly:</strong> Stories almost certainly run natively/manually (stickers + reply-triggers live in the app — scheduling tools mostly can't place stickers), which means this doctrine costs somebody ~10 minutes a day of phone time; and the sell sequences point at the checkout/email destinations that go live with the product. The research engine (§4) has no dependency at all — <strong>it can start today</strong> and its answers are what pick product #1's topic.</div>
+
+<h2 id="buy"><span class="n">8 ·</span> Buy verdicts + where the files live</h2>
+<ul>
+<li><strong>Anna Khanna, "Stories That Sell" (£27):</strong> skip. A tidy repackage of frameworks we hold (her BTS method = the know/like/trust mix), zero independent reviews, and her own reviewers flag it weak for faceless brands. Her one interesting stance — nurture-first, 2–3×/week stories — is logged as a test hypothesis.</li>
+<li><strong>Virginia De Assis, "6-Figure Stories" ($197):</strong> the only credible candidate — text-slide, faceless-friendly, low-posting method (Kimi rates it best-in-class for our exact case). Verdict: <strong>hold.</strong> We already extracted her R2R course, both Kimi frameworks give us the sequence architecture free, and her material is 2024-era. Reconsider only if our first two story-driven launches underperform.</li>
+<li><strong>Free and sufficient:</strong> Wheeler Marketing's May-2026 slide-by-slide guide and ContentsPilot's warm-convert arc — both already folded into §3.</li>
+<li><strong>Files:</strong> <code>research/stories-doctrine/</code> — 01 Anna Khanna · 02 verified mechanics (with verification chain) · 03 Kimi selling report (+ charts png) · 04 Kimi market-research report. Playbook §9 carries the compact version; this doc is the depth.</li>
+</ul>
+
+<p class="footnote">Method: two web researchers (Anna Khanna + 2026 mechanics, both with adversarial self-verification), two Kimi deep-research reports (delivered 10 July), reconciled against the four course corpora already extracted (Maria Wendt, Brock Johnson, Brian Mark, Virginia De Assis) and the playbook's verified algorithm facts; where sources conflicted, platform-verified facts won and the losers are named in §6. Synthesis by Fable, 10 July 2026. Companion docs: <code>zane-instagram-playbook-2026-07-09.html</code> (§9), <code>zane-brianmark-vs-playbook-2026-07-10.html</code>, <code>research/brian-mark-ig/manychat-zane-pack.md</code> (the DM pipe these CTAs feed).</p>
+</div>
+</body>
+</html>
