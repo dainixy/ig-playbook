@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brian Mark vs. the Zane Playbook — What Changes, What Doesn't</title>
+<style>
+  :root{
+    --bg:#0e1117; --panel:#161b24; --panel2:#1c2330; --border:#2a3342;
+    --text:#dce3ee; --dim:#93a0b4; --faint:#6b7688;
+    --accent:#e8b84b; --green:#4ec27a; --red:#e06c6c; --blue:#5aa2e8; --purple:#a98be8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.68 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding:0 0 90px}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 28px}
+  header{border-bottom:1px solid var(--border);padding:44px 0 28px;margin-bottom:30px;background:linear-gradient(180deg,#131824 0%,var(--bg) 100%)}
+  h1{font-size:30px;line-height:1.25;margin:0 0 10px}
+  .sub{color:var(--dim);font-size:15px;max-width:840px}
+  h2{font-size:22px;margin:54px 0 6px;padding-top:20px;border-top:1px solid var(--border);color:var(--accent)}
+  h2 .n{color:var(--faint);font-weight:400;font-size:16px;margin-right:6px}
+  h3{font-size:17px;margin:26px 0 8px;color:var(--text)}
+  .lede{color:var(--dim);font-size:15px;margin:2px 0 14px;max-width:860px}
+  p{margin:10px 0;max-width:880px}
+  ul,ol{margin:8px 0 14px;padding-left:24px;max-width:880px}
+  li{margin:6px 0}
+  strong{color:#fff}
+  em{color:#c8d2e0}
+  .tldr{background:var(--panel);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:8px;padding:8px 24px 20px;margin:22px 0}
+  .tldr h2{border:none;margin:12px 0 4px;padding:0;font-size:18px;color:var(--accent)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:16px 20px}
+  .card h3{margin-top:0}
+  .adopt{border-left:4px solid var(--green)}
+  .reject{border-left:4px solid var(--red)}
+  .test{border-left:4px solid var(--blue)}
+  table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14.5px}
+  th{color:var(--faint);text-align:left;font-weight:600;text-transform:uppercase;font-size:11.5px;letter-spacing:.06em;padding:8px 10px;border-bottom:2px solid var(--border)}
+  td{padding:10px 10px;border-bottom:1px solid #212938;vertical-align:top}
+  tr:hover td{background:#181f2b}
+  .tablewrap{overflow-x:auto}
+  .num{color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .badge{display:inline-block;padding:1px 9px;border-radius:20px;font-size:11.5px;font-weight:700;letter-spacing:.04em;white-space:nowrap}
+  .b-hi{background:#173123;color:#7ed6a2;border:1px solid #2a5c40}
+  .b-med{background:#2b2f1c;color:#d8d073;border:1px solid #55521f}
+  .b-low{background:#252a33;color:#8b96a8;border:1px solid #39424f}
+  .b-hold{background:#33212335;color:#e08b8b;border:1px solid #5c3232}
+  q,blockquote{color:#c9d3e1;font-style:italic}
+  blockquote{border-left:3px solid var(--purple);margin:14px 0;padding:6px 18px;background:var(--panel);border-radius:0 6px 6px 0;max-width:860px}
+  blockquote .who{display:block;color:var(--faint);font-style:normal;font-size:13px;margin-top:4px}
+  code{background:var(--panel2);padding:1px 7px;border-radius:4px;font-size:13.5px;color:#c7d5ea}
+  .dim{color:var(--dim)}
+  .small{font-size:13.5px}
+  .callout{background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;margin:16px 0;max-width:880px}
+  .warn{border-left:4px solid var(--red)}
+  .good{border-left:4px solid var(--green)}
+  .money{border-left:4px solid var(--accent)}
+  details{background:var(--panel);border:1px solid var(--border);border-radius:8px;margin:12px 0;max-width:880px}
+  details summary{cursor:pointer;padding:13px 18px;font-weight:600;color:var(--text);list-style:none;position:relative;user-select:none;font-size:15px}
+  details summary::-webkit-details-marker{display:none}
+  details summary::before{content:"▶";color:var(--accent);font-size:10px;margin-right:11px;display:inline-block;transition:transform .15s;vertical-align:middle}
+  details[open] summary::before{transform:rotate(90deg)}
+  details summary:hover{color:#fff}
+  details summary .tag{color:var(--faint);font-weight:400;font-size:13px}
+  details .bd{padding:2px 20px 16px;border-top:1px solid var(--border)}
+  details .bd>*:first-child{margin-top:12px}
+  details .bd p, details .bd li{max-width:820px}
+  .toc{columns:2;column-gap:32px;font-size:14.5px;margin-top:10px}
+  .toc a{color:var(--blue);text-decoration:none}
+  .toc a:hover{text-decoration:underline}
+  @media(max-width:700px){.toc{columns:1}}
+  .footnote{color:var(--faint);font-size:13px;margin-top:48px;border-top:1px solid var(--border);padding-top:16px}
+  hr{border:none;border-top:1px solid var(--border);margin:22px 0}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Brian Mark vs. the Zane Playbook — what changes, what doesn't</h1>
+  <div class="sub">Standalone comparison report — the master playbook is NOT edited. 21 videos extracted (his full "$10M Instagram Blueprint" course, his full online-trainer course, 5 money-system talks, 14 tactic videos incl. the AI DM setter and $30k/mo follower ads) · 4 Sonnet extraction agents + 1 Opus adversarial comparison, synthesis by Fable · 10 July 2026. Click any <span style="color:var(--accent)">▶ toggle</span> for the deep detail.</div>
+</div></header>
+<div class="wrap">
+
+<div class="tldr">
+<div class="dim small" style="margin-top:14px;letter-spacing:.06em;text-transform:uppercase;font-size:11.5px">TL;DR — the whole comparison in five ideas</div>
+
+<h2>1 · The playbook survived its first real stress test</h2>
+<p>Brian Mark runs the <em>opposite</em> business — a human face selling $1,500–$30,000 coaching through live phone calls, a 15-person DM team, and ~$110k/month in ads. And from that opposite corner he independently lands on <strong>14 of our settled rulings</strong>: never cold-DM, steal structure never scripts, keyword-comment → ManyChat DM as the money mechanic, one link in bio (never Linktree), value before asking, raw beats polished, funnel over vanity views, SEO the Name field, negative hooks, specificity, AI drafts but humans finish. When the high-ticket human and the low-ticket AI playbook agree, that's not coincidence — that's the ground truth of the platform.</p>
+<details><summary>The strongest single confirmation <span class="tag">1 → 15 applications</span></summary>
+<div class="bd">
+<p>The playbook says: one link in bio, straight to the destination, no Linktree. Brian Mark's version: "ONE link only… no Linktree, not any of the other dumb shit" — and he brings a hard number: a client at 80k followers went from <strong>1 application per month to 15 per month</strong> by changing nothing except replacing a Linktree with a single link. Every extra choice on the way to the destination bleeds people. Same rule, independent evidence, from a funnel that costs 100× ours.</p>
+</div></details>
+
+<h2>2 · The five real clashes — all adjudicated, none overturn the playbook</h2>
+<p>His cadence ladder (up to 6 posts/day), his autonomous AI DM setter, "claim authority before you've earned it," $30k/month follower ads, and the high-ticket call machine all collide with settled doctrine. Each was adjudicated honestly rather than dismissed — and each time, the playbook holds, mostly because his evidence is confounded by ad spend or breaks a rule we hold for safety reasons he doesn't have.</p>
+<details><summary>The sharpest one: his AI DM setter vs our "AI never authors a reply" <span class="tag">the $1M bot, examined</span></summary>
+<div class="bd">
+<p>He built a ManyChat + Claude bot that runs the entire qualifying conversation autonomously — composing every DM, "sounding like Brian," never quoting price, booking calls. Claimed results: 879 calls booked, 72% show rate, $1M collected. This is the hardest possible test of our rule that AI routes but never authors.</p>
+<p><strong>The rule holds, for two independent reasons:</strong></p>
+<ul>
+<li><strong>His version is deception.</strong> The bot speaks in first person as Brian with no disclosure. That's the exact pattern Brock warns gets creators called out, and the exact thing Zane's disclosure identity forbids. Worth noting: he violates his own stated rule ("never ship raw AI copy — audiences can tell") the moment the AI talks in DMs.</li>
+<li><strong>Even a disclosed version fails our constraints.</strong> A grief/divorce audience means an unattended bot can never be the only responder — an autonomous qualifier would keep qualifying right past "I can't do this anymore." And at our ~20–25 replies/day human ceiling, AI drafting saves little while adding the "caught as AI → 35+ audience distrusts harder" risk.</li>
+</ul>
+<p><strong>What we keep anyway:</strong> his qualifying question <em>sequence</em> (problem → how long → means → the emotional why), the "never state price in the first touch" rule, and the validate → relate → lean-in reply pattern — all portable to the <em>human-run</em> DM layer with zero authorship problem. Also worth crediting: his bot design literally includes a "you are an AI assistant" self-identity field and a never-quote-price guardrail — even the guy selling the bot builds in the bounds we insist on.</p>
+<p class="small dim">Credibility discount: the $1M/879-calls figure is marketing for his own unreleased paid product ("ready in 7 days"), and he himself concedes the tech is "overhyped right now."</p>
+</div></details>
+<details><summary>The cadence question: does his 6-a-day break our 2–3/day? <span class="tag">no — and his own behavior proves it</span></summary>
+<div class="bd">
+<p>His ladder: 2/day starting out → 3/day (the rate that "got me to 350k") → 5–6/day now. Sounds like an argument for more volume. Three things kill it as evidence for Zane:</p>
+<ul>
+<li><strong>It's confounded.</strong> His reach is force-fed by ~$110k/month of paid amplification. "Volume didn't hurt my views" can't be separated from the ad budget propping those views up.</li>
+<li><strong>His numbers don't agree with each other.</strong> Across his own talks he claims 2, 3, 5, 6, 8, and 12 posts/day — the figure changes with the room, and he never reconciles them.</li>
+<li><strong>He himself stopped scaling posts.</strong> His stated path from $1M to $2M/month is more <em>ad spend</em>, not more posts — and he cut YouTube from 7 to 2 videos/week and found "quality went up, views went up."</li>
+</ul>
+<p>Combined with the one clean first-party experiment we already hold (3→12 posts/day = followers only +9%), the settled 2–3/day stands. What his ladder <em>does</em> teach: cadence is momentum-tied, not flat — and if a step-up trigger ever fires for Zane, the lever is <strong>trial reels, not feed cadence</strong>. That framing is proposed as an annotation, not a number change.</p>
+</div></details>
+
+<h2>3 · What we'd actually take: 9 upgrades, led by three big ones</h2>
+<p>The comparison found nine things the playbook genuinely lacks that survive Zane's rules. The top three: <strong>his Claude Projects content pipeline</strong> (paste a viral transcript → Claude deconstructs the hook/format → rewrites the structure for your audience — with every prompt captured verbatim, and his on-camera demo literally targets "busy women over 35"); <strong>a real Stories doctrine</strong> (he signs ~60% of clients through Stories — our playbook's biggest gap); and <strong>the AI-carousel production method</strong> with its hard-won failure rules (new chat per carousel, max 3–5 slides). All nine wait in a ready merge plan — nothing touches the playbook until you say go.</p>
+
+<h2>4 · His strongest attack on our whole model — answered</h2>
+<p>Rule 1 of his course: personal brand means an irreplaceable human face — <q>AI can't be Brian Mark.</q> That's the best anti-AI-avatar argument in any corpus we've studied, and it deserves a straight answer: he's right that Zane can't compete on human-face stickiness. That's the accepted structural risk of this project. But his own authority framework hands us the counter — his "type 3 proof" is <em>permanence</em>: "prove you're never going anywhere; I just stayed consistent for seven years." An AI avatar with a locked identity, no burnout, and no life events is structurally <strong>better</strong> at permanence than any human coach — and it's the one authority claim Zane can make with zero fabrication. Meanwhile his "claim authority before it's true" tactic is fabrication, stays banned, and — note — is self-describing: he tells you he claimed his #1 title before earning it, which is a reason to discount every title he claims.</p>
+
+<h2>5 · Trust read: keep the mechanics, discount the numbers</h2>
+<p>Every headline figure is self-reported and drifts between tellings — lifetime sales $35M/$40M/$45M, monthly $1M/$1.5M/$1.8M, followers 330k→650k depending on the room. The "everything free, pure organic" story sits on top of a 15-person paid sales team and $30k/month in follower ads. And his core incentive is selling coaching to coaches, so every prescription flatters high-ticket, volume, ads, and "get a mentor." None of that makes the mechanics false — it means we take the <em>systems</em> (which four other sources corroborate) and none of the <em>benchmarks</em>.</p>
+</div>
+
+<h2 id="toc" style="border-top:none;padding-top:8px">Contents</h2>
+<div class="toc">
+  <a href="#who">1 · Who Brian Mark is, and how to read him</a><br>
+  <a href="#confirms">2 · 14 confirmations — the playbook gets stronger</a><br>
+  <a href="#clashes">3 · 7 clashes, each adjudicated</a><br>
+  <a href="#upgrades">4 · 9 upgrades that survive Zane's rules</a><br>
+  <a href="#notforus">5 · Not for us — his machinery we can't use</a><br>
+  <a href="#merge">6 · The merge plan — say yes and it applies</a><br>
+  <a href="#files">7 · Where everything lives</a>
+</div>
+
+<h2 id="who"><span class="n">1 ·</span> Who Brian Mark is, and how to read him</h2>
+<p class="lede">A former bartender who built a fitness-coaching business he claims runs at $1M+/month, with ~600k Instagram followers. His actual product: teaching fitness coaches to sell high-ticket coaching. That's the lens for everything he says.</p>
+
+<p><strong>His machine, in one breath:</strong> high-volume Instagram content (his claim: up to 6 reels/day) grows a personal-brand audience → engaged followers get DM'd by a team (never cold) → a fixed question script books them onto a phone call → a scripted 12-step live call closes $1,500–$30,000 coaching → a retention system re-signs them. Underneath the "pure organic hustle" story: a 15-person DM sales team on three shifts, ~$110k/month across follower ads, DM ads and funnel ads, and a $22–25k/month media team.</p>
+
+<details><summary>The credibility file — why we keep mechanics and discount numbers <span class="tag">10 notes</span></summary>
+<div class="bd">
+<ul>
+<li><strong>Headline numbers drift by the room:</strong> lifetime sales $35M / $40M / $45M; monthly $1M / $1.5M / $1.8M; followers 330k / 387k / 538k / 600k / 613k / 650k; sales calls 600–900/month. Newer talks quote bigger numbers; nothing reconciles.</li>
+<li><strong>Posting cadence is talk-specific:</strong> 2, 3, 5, 6, 8, and 12 posts/day across different rooms — which is exactly why his cadence can't be used as evidence (§3).</li>
+<li><strong>Media-team cost doesn't add up:</strong> "$25k/month total" in one telling; $22.5k of named line items plus several unpriced roles in another.</li>
+<li><strong>The organic story hides the paid machine:</strong> free content is his top of funnel; the money is made by a staffed sales team and ads. He tells the "all free, all organic" version to rooms buying his course.</li>
+<li><strong>The AI DM setter numbers are pre-launch marketing</strong> for his own paid product; he concedes it's "overhyped right now."</li>
+<li><strong>His 50/35/15 buyer-timing split is his own rule of thumb</strong> — explicitly not Instagram data. Never cite as a benchmark.</li>
+<li><strong>Client case studies are unverifiable and survivorship-biased</strong> (winners shown, failures invisible).</li>
+<li><strong>"Only 1 refund out of 1,500"</strong> — self-serving and unverifiable.</li>
+<li><strong>He's been banned twice</strong> — a 2021 permanent account disable, and a later 365-day Live ban triggered by a client-testimonial post auto-flagged as a financial-scam claim. That second one is a real warning for result-claim content on any account, including ours.</li>
+<li><strong>Core incentive:</strong> he sells mentorship to coaches, so his advice structurally favors high-ticket, volume, ads, and "you need a mentor." His "perception before proof" doctrine is self-describing — he tells you he claimed authority before earning it.</li>
+</ul>
+</div></details>
+
+<h2 id="confirms"><span class="n">2 ·</span> 14 confirmations — the playbook gets stronger</h2>
+<p class="lede">Each of these is a settled playbook ruling that Brian Mark arrives at independently, from a completely different business model. Independent convergence is the most trustworthy signal in this whole research program.</p>
+
+<div class="tablewrap"><table>
+<tr><th>#</th><th>Playbook ruling</th><th>His version (evidence)</th></tr>
+<tr><td>1</td><td>Inbound only — never cold-DM</td><td>"If you send me a cold DM I will block you." Cold-DMing = "walking up to a barista." Only message people already engaging.</td></tr>
+<tr><td>2</td><td>Steal structure, never scripts</td><td>"We take hooks, formats, subject matter — we never take the script." Word-for-word copying "makes you an actual dork."</td></tr>
+<tr><td>3</td><td>Keyword comment → ManyChat DM is the money pipe</td><td>Runs it on posts and Lives; his bot even carries a "never quote price" guardrail — the vending-machine bound, independently rediscovered.</td></tr>
+<tr><td>4</td><td>One link in bio, no Linktree</td><td>Hard data: a client went 1 → 15 applications/month by replacing a Linktree with a single link.</td></tr>
+<tr><td>5</td><td>The content mix (reach / trust / convert)</td><td>His connection/value/proof triangle = know-like-trust; repeats in all five money talks — his most-repeated structure, matching ours.</td></tr>
+<tr><td>6</td><td>Value first, no pitch in trust content</td><td>"First 90 days: give value, ask for nothing." "Not valuable unless somebody could get results without hiring you."</td></tr>
+<tr><td>7</td><td>Hashtags dead → SEO the Name field</td><td>"Instagram is a search engine" — keywords go in the Name field and bio, not tags.</td></tr>
+<tr><td>8</td><td>Negative framing wins hooks</td><td>Viral-script rule #1: negative, problem-first hook; reframe how-to as "mistakes to avoid."</td></tr>
+<tr><td>9</td><td>Specific beats vague</td><td>"Busy moms losing the mom pooch," never "eat healthy." A tip without the mechanism is filler.</td></tr>
+<tr><td>10</td><td>Raw beats polished</td><td>"People relate to the struggle, the stumbles, the pauses." "100 dirty reps" before quality worries.</td></tr>
+<tr><td>11</td><td>Funnel over vanity metrics</td><td>"Not all attention is good attention" — TikTok gave him views and ~$0; judges everything by cash collected.</td></tr>
+<tr><td>12</td><td>AI drafts, human finishes</td><td>AI scripts are "a baseline I riff off" — "your audience can tell you got it from ChatGPT." (He then breaks this rule with his DM bot — §3.)</td></tr>
+<tr><td>13</td><td>Consistency floor + re-run winners</td><td>~"100 dirty reps" before judging; re-posted the same winning video for 700k, then 696k views.</td></tr>
+<tr><td>14</td><td>New-follower welcome DM</td><td>Auto-thank-you to every follower — already in our playbook via Brock and Maria; his ad-fed 1–2k conversations/day just shows it scales.</td></tr>
+</table></div>
+
+<h2 id="clashes"><span class="n">3 ·</span> Seven clashes, each adjudicated</h2>
+<p class="lede">Every genuine collision between his doctrine and ours, judged for Zane specifically — with what would change each call. Verdict badges: <span class="badge b-hold">playbook holds</span> means no edit; details live in the toggles.</p>
+
+<h3>3.1 Cadence ladder (up to 6/day) — <span class="badge b-hold">playbook holds: 2–3/day</span></h3>
+<p>Covered fully in the TL;DR toggle: his volume data is ad-confounded, internally inconsistent (2→12/day depending on the room), and his own growth lever today is ads, not posts. One genuine take-away survives: cadence as a <em>momentum ladder</em> with named step-up conditions — proposed as an annotation that hardens 2–3/day rather than reopening it, and names trial reels (not feed volume) as the step-up lever.</p>
+
+<h3>3.2 The autonomous AI DM setter — <span class="badge b-hold">rule holds: AI routes, never authors</span></h3>
+<p>The deepest adjudication of the report (full detail in the TL;DR toggle). Short version: his implementation is an undisclosed bot speaking as him — deception we ban. Even a disclosed variant fails Zane's crisis-safety requirement (a bot can't be the sole responder to a grief audience) and adds distrust risk for marginal benefit at our reply volume. The rule survives its hardest test. Salvaged for the human-run layer: the qualifying question sequence, never-price-first, validate → relate → lean in.</p>
+<details><summary>What would ever reopen this <span class="tag">the honest boundary</span></summary>
+<div class="bd">
+<p>Three conditions, all together, and it's a scope decision for Dainis — not a drift: (1) inbound volume durably exceeds the ~25/day human ceiling; (2) a fully-disclosed "this is an automated assistant; a real person reads every reply" framing tests clean with the 35+ audience; (3) crisis-detection routing is built and verified so distress language always reaches a human immediately. Even then: the bot never speaks in first person as Zane.</p>
+</div></details>
+
+<h3>3.3 "Claim authority before you've earned it" — <span class="badge b-hold">hard reject</span></h3>
+<p>He called himself "#1 business coach for online trainers" before it was true, then worked to back it. That's fabrication — Zane can't claim false superlatives any more than fake lived experience. The productive twist: his own third proof type, <strong>permanence</strong> ("prove you're never going anywhere"), is the one authority lever Zane over-delivers on legitimately — an avatar doesn't burn out, pivot niches, or disappear. Consistency-as-earned-authority: keep. Perception-before-proof: banned.</p>
+
+<h3>3.4 Follower ads ($20/day → $30k/month) — <span class="badge b-hold">stays dormant, now pre-vetted</span></h3>
+<p>Not a doctrine clash — a budget gate. His entry framework is genuinely disciplined ($20/day tests, kill at 48h if over $1/follower, boost the narrowest-targeted post, single-gender targeting, scale at 1–3× ROAS), and his <em>DM-ad variant</em> (ad click opens a DM → ManyChat) actually fits our funnel better than follower ads. Verdict: log the whole spec as a dormant appendix, pull it off the shelf only if you authorize budget <em>and</em> the product exists — ads only pay on sub-$50 products, which the $27 guide satisfies.</p>
+
+<h3>3.5 High-ticket human closing — <span class="badge b-hold">not our lane, now or likely ever</span></h3>
+<p>His 12-step phone script, setter/closer team, and retention machine only make sense at $1,500+ tickets delivered by humans. Zane's plausible ceiling is the playbook's later "circle" tier (~$300 lifetime or ~$10–19/month) — two orders of magnitude below where his machinery starts paying. Portable slivers only: the lead-temperature logic (§4, U6) and "isolate the objection before answering it" for the human's DM conversations.</p>
+
+<h3>3.6 "AI can't be Brian Mark" — <span class="badge b-hold">the accepted risk, already answered</span></h3>
+<p>His durability thesis is that an identifiable human face is the moat. It's the strongest anti-AI-avatar argument on record, and the honest answer isn't to dodge it: Zane really can't compete on human-face parasocial stickiness. The compensating moat — disclosed honesty + permanence + a category (grief support content) where consistency matters more than celebrity — is a bet he never considers because he's never had to. On record, answered, accepted.</p>
+
+<h3>3.7 His 20 outbound DMs/day — <span class="badge b-hold">inbound-first stands</span></h3>
+<p>He proactively messages 20 warm engagers daily. Mosseri's data says sending DMs earns no reach; our capped human budget goes to inbound first. What survives: his <em>triage order</em> for which inbound to answer first (§4, U6).</p>
+
+<h2 id="upgrades"><span class="n">4 ·</span> Nine upgrades that survive Zane's rules</h2>
+<p class="lede">Things the playbook genuinely lacks. Each says exactly where it would slot and what adaptation makes it Zane-legal. Nothing here is applied yet.</p>
+
+<h3>U1 — The Claude Projects content pipeline <span class="badge b-hi">HIGH</span></h3>
+<p><strong>The single most transferable asset in his corpus.</strong> A Claude Project holding: a master instruction prompt, an ideal-client "avatar doc" (his on-camera demo builds one for "busy women over 35" — nearly our audience), and a deconstruction prompt: paste any viral transcript → Claude returns the hook pattern, format, and template → rewrites the <em>structure</em> for your niche. "4 hours of scripting → 3 minutes." Sources outlier posts (3–10× an account's baseline) cross-niche, where being early makes you the trendsetter. Every prompt captured verbatim in the extraction.</p>
+<p class="small dim">Slots into: a new sourcing lane for <code>repurpose/generate.py</code> (playbook §5's content system). Adaptation: the master prompt encodes the 8 laws + the no-first-person rule; outputs still pass the human edit. This is drafting assistance — no disclosure conflict at all.</p>
+
+<h3>U2 — A real Stories doctrine <span class="badge b-hi">HIGH gap</span> <span class="badge b-med">MIXED tactic confidence</span></h3>
+<p>Our playbook's biggest hole. He names Stories his top conversion surface — "I sign ~60% of clients through Stories" — with a 4-part daily mix (talking/opinion · proof · behind-the-scenes · one poll). Two add-on tactics: the <strong>delete-all + one-story hack</strong> (twice weekly, clear the tray, post ONE story alone for ~12h — isolated engagement reads as strong content and lifts the whole day; his claim: 2–3k → 9k views) and <strong>polls designed with a "no" option</strong>, because negative votes are still engagement.</p>
+<p class="small dim">Slots into: playbook §9 (Stories) as a consolidated sub-doctrine. Adaptations: the 60% figure is his high-ticket funnel — treat as "Stories are under-weighted," not as a literal number; the delete-isolate hack is single-source and hack-shaped — adopt as a zero-cost test only; the negative poll gets softened for a grief audience (never despair-baiting). Dependency flagged: confirm our pipeline ships Stories before this merges.</p>
+
+<h3>U3 — AI-carousel production method + failure rules <span class="badge b-med">MED-HIGH</span></h3>
+<p>The full ChatGPT carousel method with every prompt (slide breakdown → locked visual style → per-slide image prompts → character consistency from a reference photo → the comic-style 1080×1920 prompt), plus two rules he learned by failing: <strong>new chat per carousel</strong> (long chats bleed elements between images) and <strong>max 3–5 slides</strong>. His top three posts (2M+ views each) are AI carousels — and carousels are already our strongest zero-camera lane.</p>
+<p class="small dim">Slots into: playbook §4's carousel row as a build spec. Adaptations: anchor character consistency on Zane's avatar reference image; grade-5 slide text; the "social-proof final slide" only ever uses real reader words.</p>
+
+<h3>U4 — "Good / bad / excellent" format + one sharp rule <span class="badge b-med">MED</span></h3>
+<p>Most of his "five 2026 formats" already exist in our format table under other names. Two genuine deltas: the <strong>three-tier good/bad/excellent</strong> comparison format (a 465k-view example), and the rule worth its own line: <strong>"put conversion content into viral formats"</strong> — don't keep sales-relevant content in boring shapes; wrap it in the same structural templates that earn reach.</p>
+<p class="small dim">Slots into: §4 format table + a one-line rule in §5. Adaptation: drop his mean-spirited framing; plain, never mocking.</p>
+
+<h3>U5 — Human-run DM qualifying sequence <span class="badge b-med">MED</span></h3>
+<p>Salvaged from the rejected bot: the 4-question ladder (what's the struggle → how long → what have you tried/means → what's the emotional goal), the never-state-price-first rule, and validate → relate → lean in with light mirroring. For the human running Zane's DMs, this turns "answer nicely" into "qualify gently toward the right next step" — which for us ends at the $27 checkout or the email list, never a call.</p>
+<p class="small dim">Slots into: playbook §6's DM layer. Cross-check: the existing reply slop-laws memory governs sentence style; this governs conversation shape — different layers, no duplication.</p>
+
+<h3>U6 — Lead-temperature triage <span class="badge b-med">MED</span></h3>
+<p>His 7-stage model (stranger → cold → warm → hot → buyer → repeat → lifetime) and the ranked warm-lead order: existing DM threads &gt; story-poll voters &gt; commenters &gt; likers &gt; new followers &gt; passive story viewers. Plus a usable heuristic: response speed + response length = temperature. For our capped ~20–25 replies/day, this is the tiebreaker on <em>who gets the human's time first</em>.</p>
+<p class="small dim">Slots into: §6/§13's reply-budget guidance. Adaptation: keep stages 1–4, drop 5–7 (coaching-retention stages, meaningless for a $27 one-time buy).</p>
+
+<h3>U7 — The IHEL bio line, minus the hype slots <span class="badge b-med">MED</span></h3>
+<p>His formula: "I help [who] get [result] in [timeframe] without [sacrifice]." Ours is currently the simpler "I help [who] with [what]." The upgrade is the <strong>[without-sacrifice]</strong> slot — and the discipline of <em>dropping</em> [timeframe] and hard-[result] entirely, which are outcome promises our no-hype law forbids. Working shape: <em>"Helping women rebuild after divorce or loss — without pretending it's fine."</em></p>
+<p class="small dim">Slots into: §3.3's profile audit, line 1.</p>
+
+<h3>U8 — Momentum-ladder annotation on cadence <span class="badge b-med">MED</span></h3>
+<p>Three sources (him, Maria, Maor) independently treat cadence as a ladder tied to momentum, not a flat number. The annotation states the settled 2–3/day <em>plus</em> its change-conditions — and that the step-up lever is trial reels, never feed volume. This hardens the ruling by naming exactly what would move it.</p>
+<p class="small dim">Slots into: §11's cadence row / conflict-map §5.</p>
+
+<h3>U9 — Follower-ads spec, shelved <span class="badge b-low">DORMANT</span></h3>
+<p>The full disciplined entry spec from §3.4, logged as an appendix that stays off until two gates open: you authorize real-money spend, and the product exists to convert it. Pre-adapted for us: optimize for qualified reach (women 35+ per post demographics), prefer his DM-ad variant over follower ads, re-verify the desktop-boosting UI (his instructions are UI-version-sensitive).</p>
+<p class="small dim">Slots into: a new dormant appendix to §3. Nothing gets built.</p>
+
+<h2 id="notforus"><span class="n">5 ·</span> Not for us — real machinery we can't use</h2>
+<ul class="small">
+<li><strong>The 12-step phone-sales script</strong> (pain → vision → gap → pitch → price-anchor → silence-after-price → collect on the call) — no calls, no $1,500+ product.</li>
+<li><strong>15-person DM setter/closer team on three shifts</strong> — Zane is one human at 20–25 replies/day.</li>
+<li><strong>~$110k/month ads + a $7k/month + 8%-of-cash agency</strong> — his own rule says no agency below $100k/month spend.</li>
+<li><strong>Client retention/resign machinery</strong> (50% resign targets, check-in compliance, loyalty pricing) — no recurring coaching clients.</li>
+<li><strong>Facebook client community + weekly group calls, live-streaming playbook</strong> — live human formats out of scope.</li>
+<li><strong>Camera/gear/physique/profile-photo guidance</strong> — no human body to film; his delivery principles survive only as QA criteria for avatar clips.</li>
+<li><strong>Coaching delivery stack</strong> (Trainerize, Typeform applications, Calendly call booking) — self-serve $27 product.</li>
+<li><strong>Staged "authenticity"</strong> — the on-cue phone call feeding him objections, the fake-hostility hook format. Hard no: manufactured realness is the exact thing our disclosure identity exists to never do.</li>
+<li><strong>His voice</strong> — profane hustle-bro register; useful only as a negative example against the 8 laws.</li>
+</ul>
+
+<h2 id="merge"><span class="n">6 ·</span> The merge plan — say yes and it applies</h2>
+<p class="lede">The exact playbook edits that would follow your approval. Numbered so you can approve all, some, or none — "apply 1, 2, 5" works. Until then the playbook stays exactly as published.</p>
+
+<div class="tablewrap"><table>
+<tr><th>#</th><th>Edit</th><th>Where</th><th>Why it earns its place</th></tr>
+<tr><td>1</td><td>Consolidated <strong>Stories doctrine</strong> (4-part daily mix; delete-isolate as a flagged low-confidence test; softened negative poll)</td><td>§9</td><td>Biggest doctrinal gap; second source now names Stories a top conversion surface.</td></tr>
+<tr><td>2</td><td><strong>Claude Projects sourcing lane</strong> build-spec (avatar doc + deconstruction prompts, under the 8 laws)</td><td>§5 + repurpose pipeline note</td><td>Most transferable asset; we already run on Claude.</td></tr>
+<tr><td>3</td><td><strong>AI-carousel build spec</strong> (verbatim prompts + new-chat-per-carousel + 3–5 slide cap + avatar-anchored consistency)</td><td>§4</td><td>Operationalizes our strongest zero-camera format.</td></tr>
+<tr><td>4</td><td><strong>good/bad/excellent format</strong> + "wrap conversion content in viral formats" rule</td><td>§4–5</td><td>Genuine format delta + a sharp reusable rule.</td></tr>
+<tr><td>5</td><td><strong>Human-run DM qualifying sequence</strong> (4 questions, never-price-first, validate/relate/lean-in; ends at checkout/email)</td><td>§6</td><td>The salvage from the rejected bot; pure human-layer upgrade.</td></tr>
+<tr><td>6</td><td><strong>Warm-lead triage order</strong> for the capped reply budget (stages 1–4 only)</td><td>§6/§13</td><td>Finer-grained prioritization than we have.</td></tr>
+<tr><td>7</td><td><strong>IHEL bio structure</strong> with timeframe/result slots explicitly dropped</td><td>§3.3</td><td>Refines the bio line; the subtraction is the point.</td></tr>
+<tr><td>8</td><td><strong>Momentum-ladder annotation</strong> on cadence (step-up lever = trial reels)</td><td>§11</td><td>Hardens 2–3/day by naming its change-conditions.</td></tr>
+<tr><td>9</td><td><strong>Dormant follower-ads appendix</strong> (his $20/day spec, gated on budget + product)</td><td>§3 appendix</td><td>Pre-vetted option on the shelf; zero build now.</td></tr>
+</table></div>
+<p class="small dim">Optional side decision (not a playbook edit): Meta Verified at $14.99/mo as cheap credibility/anti-impersonation insurance — same "cheap insurance" logic as the AI labels. Flag it yes/no whenever.</p>
+
+<div class="callout warn"><strong>Two dependencies before edits 1 and 3 apply:</strong> confirming the posting pipeline actually ships Stories and carousels (the playbook currently assumes reels + feed images; both edits are format expansions). Cheap to verify against Blotato's supported formats before merging.</div>
+
+<h2 id="files"><span class="n">7 ·</span> Where everything lives</h2>
+<ul class="small">
+<li><code>research/brian-mark-ig/sources/</code> — all 21 transcripts (your NotebookLM export)</li>
+<li><code>research/brian-mark-ig/extractions/</code> — 4 extraction files: the $10M Blueprint course · the online-trainer course (400KB, fully read) · the money-system talks · tactics + AI (every Claude/ChatGPT prompt captured verbatim)</li>
+<li><code>research/brian-mark-ig/comparison-vs-playbook.md</code> — the full adversarial comparison this report summarizes (all 14 confirms with citations, the complete adjudications, the credibility file)</li>
+<li><code>zane-instagram-playbook-2026-07-09.html</code> — the master playbook (untouched)</li>
+</ul>
+
+<p class="footnote">Method: 21 NotebookLM transcript exports extracted by 4 Sonnet agents (the two full courses read end-to-end in chunks — 194KB and 400KB, no paragraph breaks in source), adversarial comparison against the playbook's five consolidated briefs by one Opus agent, synthesis by Fable, 10 July 2026. All Brian Mark figures are self-reported; where his numbers conflict across talks, both versions are recorded in the extractions. This report changes nothing in the master playbook — §6 is the pending decision list.</p>
+</div>
+</body>
+</html>
