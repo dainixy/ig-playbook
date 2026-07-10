@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zane's Instagram Machine — Visual (2026-07-09)</title>
+<style>
+  :root {
+    --bg: #0f1115;
+    --panel: #171a21;
+    --panel2: #1d212b;
+    --text: #d7dce4;
+    --muted: #8b93a3;
+    --border: #2a2f3a;
+    --ig: #6ea8d8;
+    --manychat: #b98be0;
+    --checkout: #e88fbf;
+    --site: #e8a24b;
+    --email: #5fc9a8;
+    --person: #9aa3b2;
+    --guard: #e06c6c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6; margin: 0; padding: 40px 18px 80px;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 1.8em; color: #fff; margin: 0 0 6px; line-height: 1.2; }
+  .sub { color: var(--muted); margin-bottom: 30px; font-size: .95em; }
+  .sub a { color: var(--ig); }
+
+  h2 { font-size: 1.15em; color: #fff; margin: 44px 0 4px; letter-spacing: .02em; }
+  .h2note { color: var(--muted); font-size: .88em; margin: 0 0 18px; }
+
+  /* legend */
+  .legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 10px; margin: 10px 0 8px; }
+  .tool { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; border-left-width: 5px; border-left-style: solid; }
+  .tool .name { font-weight: 700; color: #fff; font-size: .95em; }
+  .tool .role { color: var(--muted); font-size: .82em; }
+  .t-ig       { border-left-color: var(--ig); }
+  .t-manychat { border-left-color: var(--manychat); }
+  .t-checkout { border-left-color: var(--checkout); }
+  .t-site     { border-left-color: var(--site); }
+  .t-email    { border-left-color: var(--email); }
+  .t-person   { border-left-color: var(--person); }
+
+  /* flow */
+  .flow { display: flex; flex-direction: column; align-items: center; }
+  .step {
+    width: 100%; max-width: 560px; background: var(--panel); border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px 16px; display: flex; gap: 14px; align-items: flex-start;
+    border-left-width: 5px; border-left-style: solid;
+  }
+  .step .emoji { font-size: 1.7em; line-height: 1; margin-top: 2px; }
+  .step .body { flex: 1; }
+  .step .title { font-weight: 700; color: #fff; font-size: 1em; }
+  .step .desc { color: var(--text); font-size: .9em; margin-top: 2px; }
+  .step .who {
+    display: inline-block; font-size: .72em; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .04em; margin-top: 8px; padding: 2px 9px; border-radius: 20px;
+    background: var(--panel2); color: var(--muted); border: 1px solid var(--border);
+  }
+  .b-ig       { border-left-color: var(--ig); }
+  .b-manychat { border-left-color: var(--manychat); }
+  .b-checkout { border-left-color: var(--checkout); }
+  .b-site     { border-left-color: var(--site); }
+  .b-email    { border-left-color: var(--email); }
+  .b-person   { border-left-color: var(--person); }
+  .who.w-ig       { color: var(--ig); }
+  .who.w-manychat { color: var(--manychat); }
+  .who.w-checkout { color: var(--checkout); }
+  .who.w-site     { color: var(--site); }
+  .who.w-email    { color: var(--email); }
+  .who.w-person   { color: var(--person); }
+
+  .arrow { display: flex; flex-direction: column; align-items: center; padding: 4px 0; }
+  .arrow .lbl { font-size: .76em; color: var(--muted); font-style: italic; margin-bottom: 1px; }
+  .arrow .chev { color: var(--border); font-size: 1.1em; line-height: .9; }
+
+  .result {
+    width: 100%; max-width: 560px; margin-top: 8px; background: #16241b; border: 1px solid #2b4636;
+    border-radius: 12px; padding: 12px 16px; color: #b7e0c6; font-size: .92em; font-weight: 600;
+  }
+  .result.blue { background: #16202e; border-color: #294056; color: #bcd6ee; }
+
+  .loop {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+    padding: 18px 22px; margin-top: 12px;
+  }
+  .loop ol { margin: 6px 0 0; padding-left: 22px; }
+  .loop li { margin: 8px 0; }
+  .loop b { color: #fff; }
+  .hub { color: var(--email); font-weight: 700; }
+
+  .guard {
+    width: 100%; margin-top: 12px; background: #241719; border: 1px solid #4a2a2d;
+    border-left: 5px solid var(--guard); border-radius: 12px; padding: 14px 18px; font-size: .92em;
+  }
+  .guard b { color: #fff; }
+
+  .divider { border: none; border-top: 1px solid var(--border); margin: 40px 0 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Zane's Instagram machine — the whole approach, visual</h1>
+<div class="sub">Two doors, one email list, one human — everything from the <a href="zane-instagram-playbook-2026-07-09.html">master playbook</a> on one page · 2026-07-09 · (Maor's version of this map stays at <span style="white-space:nowrap">zane-maor-funnel-visual-2026-07-08.html</span> as competitor reference — this is ours, honest parts only.)</div>
+
+<!-- ===== LEGEND ===== -->
+<h2>The moving parts (who does what)</h2>
+<p class="h2note">Each part keeps its colour everywhere below, so you can follow it through the flow.</p>
+<div class="legend">
+  <div class="tool t-ig"><div class="name">Instagram content</div><div class="role">2–3 posts/day + trial reels bring people in</div></div>
+  <div class="tool t-manychat"><div class="name">ManyChat</div><div class="role">Sends ONE auto-DM when someone comments the word</div></div>
+  <div class="tool t-site"><div class="name">Website + quiz</div><div class="role">Already built — captures emails, hosts the free stuff</div></div>
+  <div class="tool t-checkout"><div class="name">Checkout</div><div class="role">Gumroad / Lemon Squeezy — takes the money, no landing page</div></div>
+  <div class="tool t-email"><div class="name">Email list</div><div class="role">The asset Instagram can't take away</div></div>
+  <div class="tool t-person"><div class="name">The human</div><div class="role">Answers every real reply · owns crisis safety</div></div>
+</div>
+
+<!-- ===== FRONT DOOR ===== -->
+<h2>🚪 The FRONT DOOR — turn a stranger into someone we can reach (free)</h2>
+<p class="h2note">Goal: her email on the list, at zero cost to her. Runs every day.</p>
+
+<div class="flow">
+  <div class="step b-ig">
+    <div class="emoji">🎬</div>
+    <div class="body">
+      <div class="title">A trial reel plays — to strangers only</div>
+      <div class="desc">Avatar clip or voiceover, AI-labeled, built to be <b>shared</b>. Followers never see the flops. Start 5/day.</div>
+      <div class="who w-ig">Instagram · trial reels</div>
+    </div>
+  </div>
+
+  <div class="arrow"><div class="lbl">she watches — the first 3 seconds decided</div><div class="chev">▼</div></div>
+
+  <div class="step b-ig">
+    <div class="emoji">💬</div>
+    <div class="body">
+      <div class="title">The caption says: “Comment REBUILD and I'll send it”</div>
+      <div class="desc">One aspirational word. Never a word that makes her admit something painful in public.</div>
+      <div class="who w-ig">Instagram post</div>
+    </div>
+  </div>
+
+  <div class="arrow"><div class="lbl">instantly + automatically</div><div class="chev">▼</div></div>
+
+  <div class="step b-manychat">
+    <div class="emoji">🤖</div>
+    <div class="body">
+      <div class="title">ManyChat catches the word → sends ONE message + the link</div>
+      <div class="desc">A vending machine, not a conversation. If she types anything back, <b>a real person answers</b>.</div>
+      <div class="who w-manychat">ManyChat</div>
+    </div>
+  </div>
+
+  <div class="arrow"><div class="lbl">she taps the link</div><div class="chev">▼</div></div>
+
+  <div class="step b-site">
+    <div class="emoji">🧭</div>
+    <div class="body">
+      <div class="title">The link opens the free thing on our site — the quiz or a free guide</div>
+      <div class="desc">She leaves her email to get her result / the guide. Our page, our data, no middleman.</div>
+      <div class="who w-site">Website + quiz</div>
+    </div>
+  </div>
+
+  <div class="arrow"><div class="lbl">email captured</div><div class="chev">▼</div></div>
+
+  <div class="step b-email">
+    <div class="emoji">📥</div>
+    <div class="body">
+      <div class="title">Her email drops onto the list</div>
+      <div class="desc">Then 3–4 plain, useful emails a week. No freebie spam, no pitch inside the heavy ones. <b>988 in every footer.</b></div>
+      <div class="who w-email">Email list</div>
+    </div>
+  </div>
+
+  <div class="result">✅ A stranger became someone we can talk to forever — without Instagram's permission. This survives any suspension.</div>
+</div>
+
+<!-- ===== MONEY DOOR ===== -->
+<h2>🚪 The MONEY DOOR — the $27 guide (launch week)</h2>
+<p class="h2note">Goal: one honest low-ticket sale with zero friction. Repeats for every product.</p>
+
+<div class="flow">
+  <div class="step b-ig">
+    <div class="emoji">📣</div>
+    <div class="body">
+      <div class="title">5–7 posts in a row about ONE hard moment</div>
+      <div class="desc">Same promise, different angles: how-to, story, mistake, proof, belief-shift. A visitor binges the grid and one angle lands.</div>
+      <div class="who w-ig">Instagram · launch run</div>
+    </div>
+  </div>
+
+  <div class="arrow"><div class="lbl">every post carries the same word, 4 places</div><div class="chev">▼</div></div>
+
+  <div class="step b-manychat">
+    <div class="emoji">🤖</div>
+    <div class="body">
+      <div class="title">ManyChat DMs the checkout link</div>
+      <div class="desc">Same words on the post, the DM, and the checkout — change the words and she thinks she clicked the wrong thing.</div>
+      <div class="who w-manychat">ManyChat</div>
+    </div>
+  </div>
+
+  <div class="arrow"><div class="lbl">straight to checkout — no landing page</div><div class="chev">▼</div></div>
+
+  <div class="step b-checkout">
+    <div class="emoji">💳</div>
+    <div class="body">
+      <div class="title">A plain checkout: the $27 guide + a $12 worksheet</div>
+      <div class="desc">Grade-5 copy: what you get, why now. The only urgency is true: <b>the launch price really rises the next day.</b> About half of buyers add the worksheet.</div>
+      <div class="who w-checkout">Checkout</div>
+    </div>
+  </div>
+
+  <div class="arrow"><div class="lbl">the same week, to the whole list</div><div class="chev">▼</div></div>
+
+  <div class="step b-email">
+    <div class="emoji">📨</div>
+    <div class="body">
+      <div class="title">The 5 launch emails go out</div>
+      <div class="desc">1 why-this-exists · 2 a real free win · 3 the offer · 4 is-this-for-you · 5 last call. Reused for every product, only the product changes.</div>
+      <div class="who w-email">Email list</div>
+    </div>
+  </div>
+
+  <div class="arrow"><div class="lbl">she buys — file arrives instantly</div><div class="chev">▼</div></div>
+
+  <div class="step b-email">
+    <div class="emoji">🧾</div>
+    <div class="body">
+      <div class="title">Every buyer joins the buyer list</div>
+      <div class="desc">Happy buyers come back: the model's repeat rate is <b>60%</b> when the first product over-delivers. The $47 “next 90 days” guide waits in the upsell slot.</div>
+      <div class="who w-email">Email list</div>
+    </div>
+  </div>
+
+  <div class="result blue">✅ One $27 sale becomes ~$40 with the bump — and a repeat customer. Judged over 3–6 months, not launch week.</div>
+</div>
+
+<!-- ===== THE LOOP ===== -->
+<h2>🔁 Why it's really ONE loop, not two</h2>
+<div class="loop">
+  <p>Both doors feed the same machine. <span class="hub">The email list</span> sits in the middle — it's the asset the whole thing exists to grow, and the only piece Meta can't suspend.</p>
+  <ol>
+    <li><b>Front door</b> runs daily → strangers become followers and emails.</li>
+    <li>The list gets <b>useful emails</b>, not pitches → trust builds on our schedule.</li>
+    <li><b>Money door</b> opens for one week per product → zero-friction checkout.</li>
+    <li>Buyers land <b>back on the list</b> → the next product is built from what the inbox and the quiz keep asking for.</li>
+  </ol>
+  <p style="margin-bottom:0;">What feeds the next product: the Story Q&amp;A sticker + quiz answers + real DMs — the audience literally writes the roadmap.</p>
+</div>
+
+<div class="guard"><b>Always on, at every step:</b> Zane is disclosed AI everywhere (account badge + per-post label + a pinned post saying where the line is) · a real named human answers every reply and DM · crisis → 988, no exceptions · no fake timers, no fake testimonials, no invented lived stories — the parts of Maor's machine we deliberately left out.</div>
+
+<hr class="divider">
+<p style="color:var(--muted); font-size:.82em; margin-top:14px;">Source: <b>zane-instagram-playbook-2026-07-09.html</b> (the full reference — Maria Wendt, Brock Johnson/InstaClubHub, Virginia De Assis, Maor, plus verified July-2026 platform state). Numbers (bump take rate, repeat rate, 3–6 month window) are the sources' own claims, kept as planning guides, not promises. Build order and the one open decision live in playbook §13.</p>
+
+</div>
+</body>
+</html>
