@@ -1,0 +1,625 @@
+<!doctype html>
+<html><head><meta charset='utf-8'><meta name='robots' content='noindex, nofollow'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Instagram Hook Score — Hold × Share, Top 20 vs Bottom 20</title>
+<style>
+  :root{
+    --page:#0d0d0d; --surface:#1a1a19; --ink:#ffffff; --ink2:#c3c2b7; --muted:#898781;
+    --grid:#2c2c2a; --baseline:#383835; --blue:#3987e5; --good:#0ca30c; --crit:#d03b3b;
+    --ring:rgba(255,255,255,0.10);
+  }
+  *{box-sizing:border-box}
+  body{background:var(--page);color:var(--ink2);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;
+       margin:0;padding:32px 20px 80px}
+  .wrap{max-width:1060px;margin:0 auto}
+  h1{color:var(--ink);font-size:28px;line-height:1.25;margin:0 0 6px}
+  h2{color:var(--ink);font-size:20px;margin:44px 0 12px}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 24px}
+  .lede{font-size:17px;color:var(--ink2);max-width:70ch}
+  .lede strong{color:var(--ink)}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:26px 0}
+  .tile{background:var(--surface);border:1px solid var(--ring);border-radius:10px;padding:14px 16px}
+  .tile .v{font-size:26px;color:var(--ink);font-weight:650}
+  .tile .k{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .tile.good .v{color:var(--good)} .tile.crit .v{color:var(--crit)}
+  .bench{background:var(--surface);border:1px solid var(--ring);border-radius:10px;padding:14px 18px;
+         font-size:14.5px;margin:18px 0}
+  .bench b{color:var(--ink)}
+  .chartbox{background:var(--surface);border:1px solid var(--ring);border-radius:12px;padding:18px;margin:18px 0;
+            overflow-x:auto}
+  .legend{display:flex;gap:18px;font-size:13px;color:var(--ink2);margin:0 0 6px;flex-wrap:wrap}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .dotk{width:10px;height:10px;border-radius:50%;display:inline-block}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+  @media(max-width:840px){.cols{grid-template-columns:1fr}}
+  .colhead{font-size:15px;font-weight:700;letter-spacing:.4px;padding:10px 14px;border-radius:8px;color:#fff}
+  .colhead.good{background:rgba(12,163,12,.14);color:#3fce3f;border:1px solid rgba(12,163,12,.35)}
+  .colhead.crit{background:rgba(208,59,59,.12);color:#ea7070;border:1px solid rgba(208,59,59,.35)}
+  .card{background:var(--surface);border:1px solid var(--ring);border-radius:12px;padding:14px;margin:12px 0}
+  .card-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .rank{color:#fff;font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px}
+  .skipnum{font-weight:700;font-size:16px}
+  .date{margin-left:auto;color:var(--muted);font-size:12.5px}
+  .card-body{display:flex;gap:14px}
+  .thumb{width:86px;height:153px;object-fit:cover;border-radius:8px;border:1px solid var(--ring);flex:none}
+  .card-text{min-width:0}
+  .hook{color:var(--ink);font-size:15.5px;line-height:1.45;margin:0 0 4px}
+  .hook-label{color:var(--muted);font-size:11.5px;margin:0 0 8px;text-transform:uppercase;letter-spacing:.4px}
+  .metrics{font-size:13px;color:var(--ink2);margin:0 0 6px}
+  .linkrow{margin:0;font-size:13px}
+  a{color:var(--blue);text-decoration:none} a:hover{text-decoration:underline}
+  .patterns{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:840px){.patterns{grid-template-columns:1fr}}
+  .pat{background:var(--surface);border:1px solid var(--ring);border-radius:12px;padding:18px 20px}
+  .pat h3{margin:0 0 10px;font-size:16px}
+  .pat.good h3{color:#3fce3f}.pat.crit h3{color:#ea7070}
+  .pat ul{margin:0;padding-left:18px}
+  .pat li{margin:9px 0;font-size:14.5px}
+  .pat li b{color:var(--ink)}
+  .pat li .eg{color:var(--muted);font-size:13px;display:block;margin-top:2px}
+  .ba{background:var(--surface);border:1px solid var(--ring);border-radius:12px;padding:18px 20px;margin:18px 0}
+  .ba .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:700px){.ba .row{grid-template-columns:1fr}}
+  .ba .before,.ba .after{padding:12px 14px;border-radius:8px;font-size:15px;color:var(--ink)}
+  .ba .before{border:1px solid rgba(208,59,59,.4)}
+  .ba .after{border:1px solid rgba(12,163,12,.4)}
+  .ba .tag{font-size:11px;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
+  .actions{background:var(--surface);border:1px solid var(--ring);border-radius:12px;padding:8px 22px 14px}
+  .actions li{margin:11px 0;font-size:15px}
+  .actions li b{color:var(--ink)}
+  .caveats{border:1px solid var(--ring);border-radius:10px;padding:14px 18px;font-size:13.5px;color:var(--muted);margin:20px 0}
+  details{background:var(--surface);border:1px solid var(--ring);border-radius:10px;padding:12px 18px;margin:14px 0}
+  summary{cursor:pointer;color:var(--ink);font-weight:600;font-size:15px}
+  table{border-collapse:collapse;width:100%;font-size:13px;margin-top:12px}
+  th{color:var(--muted);text-align:left;font-weight:600;padding:6px 8px;border-bottom:1px solid var(--baseline)}
+  td{padding:5px 8px;border-bottom:1px solid var(--grid);color:var(--ink2)}
+  td.num{font-variant-numeric:tabular-nums;text-align:right}
+  td.cap{max-width:420px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tablewrap{overflow-x:auto}
+  #tip{position:fixed;pointer-events:none;background:#252523;border:1px solid var(--ring);border-radius:8px;
+       padding:8px 10px;font-size:12.5px;color:var(--ink);display:none;max-width:260px;z-index:9}
+  #tip .t2{color:var(--muted)}
+  .rrow{background:var(--surface);border:1px solid var(--ring);border-radius:10px;padding:10px 14px;margin:8px 0;display:flex;gap:12px;align-items:flex-start}
+  .rrow .rk{font-weight:700;color:#fff;min-width:40px;text-align:center;border-radius:8px;padding:3px 0;font-size:13.5px;margin-top:2px}
+  .rrow .cap2{font-size:14px;color:var(--ink2);line-height:1.45}
+  .rrow .meta{font-size:12.5px;color:var(--muted);margin-top:4px}
+  .rrow .meta a{color:var(--blue);text-decoration:none}
+</style>
+<div class="wrap">
+  <h1>The hook score: our 20 best and 20 worst reels, by hold &times; share</h1>
+  <p class="sub">@scarredtruth Instagram &middot; all 76 reels, Apr 11 &ndash; Jul 9 2026 &middot;
+     skip rate pulled 2026-07-10 from the Instagram API (<code>reels_skip_rate</code>) &middot;
+     updated 2026-07-11: ranking now combines skip rate with <b>shares per 1,000 views</b> &mdash; shares are the #1 distribution signal in 2026</p>
+
+  <p class="lede"><strong>A great hook has two jobs, and we were only measuring one.</strong>
+  The skip rate tells us if the first 3 seconds <em>held</em> people. Shares tell us if the reel moved them enough
+  to <em>send it to someone</em> &mdash; and shares are what Instagram's 2026 algorithm rewards most. Raw share counts
+  just follow view counts, so we score <strong>shares per 1,000 views</strong>. Each reel now gets a
+  <strong>hook score (0&ndash;100)</strong>: its rank against our own 76 reels on holding people, averaged with its rank
+  on getting shared. Below: the 20 that did both jobs, the 20 that did neither, and what changed once shares entered the picture.</p>
+
+  <div class="tiles">
+    <div class="tile"><div class="v">36.6%</div><div class="k">median skip rate</div></div>
+    <div class="tile"><div class="v">4.6</div><div class="k">median shares per 1k views</div></div>
+    <div class="tile good"><div class="v">29.0</div><div class="k">best share rate (the &ldquo;canceled&rdquo; reel)</div></div>
+    <div class="tile"><div class="v">2 of 3</div><div class="k">viral reels sat in the top decile of share rate</div></div>
+    <div class="tile crit"><div class="v">41%</div><div class="k">July median skip &mdash; sliding back &#9888;</div></div>
+  </div>
+
+  <div class="bench">
+    <b>Where that sits:</b> platform average is 25&ndash;35% skip; under 20% is strong, over 40% kills distribution.
+    On shares there is no public benchmark, so we benchmark against ourselves: our median is <b>4.6 shares per 1,000 views</b>,
+    our top 20 run <b>7+</b>, and our best reel runs <b>29</b>. The tell: of our three reels that went viral, the two
+    that earned it (557k and 308k views) sat in the top decile of share rate &mdash; <b>the shares came first, the
+    distribution followed</b>. The third (1.1M views) ran just above median share rate: borrowed reach, not earned.
+  </div>
+
+  <h2>Every reel, by date &mdash; colored by hook score</h2>
+  <div class="chartbox">
+    <div class="legend">
+      <span><span class="dotk" style="background:var(--good)"></span>top 20 (hook score)</span>
+      <span><span class="dotk" style="background:var(--crit)"></span>bottom 20 (hook score)</span>
+      <span><span class="dotk" style="background:var(--blue)"></span>middle 36</span>
+      <span style="color:var(--muted)">y-axis = skip rate (lower is better) &middot; dashed line = median 36.6% &middot; hover any dot for shares</span>
+    </div>
+    <svg id="chart" width="1000" height="360" viewBox="0 0 1000 360" role="img"
+         aria-label="Skip rate of every reel by post date"></svg>
+  </div>
+  <div id="tip"></div>
+
+  <h2>The top 20 vs the bottom 20 &mdash; ranked by hook score</h2>
+  <p style="font-size:14px;color:var(--muted);max-width:76ch">Score = average of two ranks against our own reels: held people (skip) + got sent (shares/1k). 100 = best on both dials. The thumbnails from the old version are gone (Instagram's CDN links expire); every row links to the reel.</p>
+  <div class="cols">
+    <div>
+      <div class="colhead good">&#9650; TOP 20 &mdash; held people AND got shared</div>
+    <div class="rrow">
+      <span class="rk" style="background:var(--good)">#1</span>
+      <div style="flex:1">
+        <div class="cap2">&ldquo;No offense, but if I would have known how everything would turn out, I would ignore you th&rdquo;</div>
+        <div class="meta">score <b style="color:var(--ink)">90</b> &middot; 26.2% skip &middot; <b style="color:var(--ink)">11.4</b> shares/1k (52 shares) &middot; 4,578 views &middot; watched 16.8s &middot; 2026-06-28 &middot; <a href="https://www.instagram.com/reel/DaIpkWVE6Gc/" target="_blank">open &#8599;</a></div>
+      </div>
+    </div>
+    <div class="rrow">
+      <span class="rk" style="background:var(--good)">#2</span>
+      <div style="flex:1">
+        <div class="cap2">&ldquo;Do you want to know the secret to never worrying again? Here it is, 100% of the time: neve&rdquo;</div>
+        <div class="meta">score <b style="color:var(--ink)">88</b> &middot; 30.2% skip &middot; <b style="color:var(--ink)">15.0</b> shares/1k (71 shares) &middot; 4,728 views &middot; watched 18.6s &middot; 2026-06-05 &middot; <a href="https://www.instagram.com/reel/DZMzdq9jzUw/" target="_blank">open &#8599;</a></div>
+      </div>
+    </div>
+    <div class="rrow">
+      <span class="rk" style="background:var(--good)">#3</span>
+      <div style="flex:1">
+        <div class="cap2">&ldquo;Oh, I forgave you. I just don't want you near me anymore. People confuse forgiveness with&rdquo;</div>
+        <div class="meta">score <b style="color:var(--ink)">88</b> &middot; 30.4% skip &middot; <b style="color:var(--ink)">20.9</b> shares/1k (11,626 shares) &middot; 557,386 views &middot; watched 23.8s &middot; 2026-05-18 &middot; <a href="https://www.instagram.com/reel/DYedKHoCfwY/" target="_blank">open &#8599;</a></div>
+      </div>
+    </div>
+    <div class="rrow">
+      <span class="rk" style="background:var(--good)">#4</span>
+      <div style="flex:1">
+        <div class="cap2">&ldquo;I don't have the energy anymore to be anything other than who I am. Pretending to care abo&rdquo;</div>
+        <div class="meta">score <b style="color:var(--ink)">82</b> &middot; 23.4% skip &middot; <b style="color:var(--ink)">7.1</b> shares/1k (33 shares) &middot; 4,620 views &middot; watched 14.0s &middot; 2026-06-08 &middot; <a href="https://www.instagram.com/reel/DZUh2BEDRvl/" target="_blank">open &#8599;</a></div>
+      </div>
+    </div>
+    <div class="rrow">
+      <span class="rk" style="background:var(--good)">#5</span>
+      <div style="flex:1">
+        <div class="cap2">&ldquo;After years of painstaking research, I’ve found the key to joy.  It’s everyone around you&rdquo;</div>
+        <div class="meta">score <b style="color:var(--ink)">82</b> &middot; 29.6% skip &middot; <b style="color:var(--ink)">9.3</b> shares/1k (24 shares) &middot; 2,576 views &middot; watched 18.3s &middot; 2026-06-20 &middot; <a href="https://www.instagram.com/reel/DZ0J4m2spK4/" target="_blank">open &#8599;</a></div>
+      </div>
+    </div>
+    <div class="rrow">
+      <span class="rk" style="background:var(--good)">#6</span>
+      <div style="flex:1">
+        <div class="cap2">&ldquo;Every part of your life is designed to test you to see if you choose yourself.&rdquo;</div>
+        <div class="meta">score <b style="color:var(--ink)">82</b> &middot; 31.3% skip &middot; <b style="color:var(--ink)">11.9</b> shares/1k (51 shares) &middot; 4,295 views &middot; watched 29.1s &middot; 2026-06-10 &middot; <a href="https://www.instagram.com/reel/DZZrb8knTPC/" target="_blank">open &#8599;</a></div>
+      </div>
+    </div>
+    <div class="rrow">
+      <span class="rk" style="background:var(--good)">#7</span>
+      <div style="flex:1">
+        <div class="cap2">&ldquo;If they're already calling you the problem, then be the problem.&rdquo;</div>
+        <div class="meta">score <b style="color:var(--ink)">80</b> &middot; 32.3% skip &middot; <b style="color:var(--ink)">11.9</b> shares/1k (97 shares) &middot; 8,159 views &middot; watched 27.9s &middot; 2026-06-11 &middot; <a href="https://www.instagram.com/reel/DZcQRPOiv6q/" target="_blank">open &#8599;</a></div>
+      </div>
+    </div>
+    <div class="rrow">
+      <span class="rk" style="background:var(--good)">#8</span>
+      <div style="flex:1">
+        <div class="cap2">&ldquo;I date to die together, so leave me alone if you think otherwise, because that is literall&rdquo;</div>
+        <div class="meta">score <b style="color:var(--ink)">79</b> &middot; 30.5% skip &middot; <b style="color:var(--ink)">9.4</b> shares/1k (45 shares) &middot; 4,765 views &middot; watched 19.0s &middot; 2026-06-27 &middot; <a href="https://www.instagram.com/reel/DaGDsp_AbwV/" target="_blank">open &#8599;</a></div>
+      </div>
+    </div>
+    <div class="rrow">
+      <span class="rk" style="background:var(--good)">#9</span>
+      <div style="flex:1">
+        <div class="cap2">&ldquo;Somebody did you wrong. Now you're up at night, planning what you'd say back.&rdquo;</div>
+        <div class="meta">score <b style="color:var(--ink)">78</b> &middot; 35.3% skip &middot; <b style="color:var(--ink)">16.7</b> shares/1k (5,165 shares) &middot; 308,523 views &middot; watched 18.5s &middot; 2026-06-27 &middot; <a href="https://www.instagram.com/reel/DaGs4eDjQzy/" target="_blank">open &#8599;</a></div>
+      </div>
+    </div>
+    <div class="rrow">
+      <span class="rk" style="background:var(--good)">#10</span>
+      <div style="flex:1">
+        <div class="cap2">&ldquo;You'll never complain again after I read you this quote. If everyone in the world took the&rdquo;</div>
+        <div class="meta">score <b style="color:var(--ink)">77</b> &middot; 32.6% skip &middot; <b style="color:var(--ink)">11.2</b> shares/1k (46 shares) &middot; 4,097 views &middot; watched 21.4s &middot; 2026-05-31 &middot; <a href="https://www.instagram.com/reel/DY_7fi2AvYi/" target="_blank">open &#8599;</a></div>
+      </div>
+    </div>
+    <div class="rrow">
+      <span class="rk" style="background:var(--good)">#11</span>
+      <div style="flex:1">
+        <div class="cap2">&ldquo;Ladies, you need to be on the lookout for great green flags. You spend way too much time f&rdquo;</div>
+        <div class="meta">score <b style="color:var(--ink)">76</b> &middot; 29.6% skip &middot; <b style="color:var(--ink)">7.6</b> shares/1k (34 shares) &middot; 4,501 views &middot; watched 32.6s &middot; 2026-06-09 &middot; <a href="https://www.instagram.com/reel/DZXGp3VANmN/" target="_blank">open &#8599;</a></div>
+      </div>
+    </div>
+    <div class="rrow">
+      <span class="rk" style="background:var(--good)">#12</span>
+      <div style="flex:1">
+        <div class="cap2">&ldquo;Once you taste a drama-free life, your tolerance for BS drops to absolute zero. Who relate&rdquo;</div>
+        <div class="meta">score <b style="color:var(--ink)">73</b> &middot; 35.5% skip &middot; <b style="color:var(--ink)">11.7</b> shares/1k (34 shares) &middot; 2,899 views &middot; watched 29.0s &middot; 2026-05-23 &middot; <a href="https://www.instagram.com/reel/DYrVIUHkqfq/" target="_blank">open &#8599;</a></div>
+      </div>
+    </div>
+    <div class="rrow">
+      <span class="rk" style="background:var(--good)">#13</span>
+      <div style="flex:1">
+        <div class="cap2">&ldquo;I need you all to repeat after me. CONTROL. ALT. DELETE. CONTROL you. Alter your thinking.&rdquo;</div>
+        <div class="meta">score <b style="color:var(--ink)">72</b> &middot; 28.2% skip &middot; <b style="color:var(--ink)">5.2</b> shares/1k (9 shares) &middot; 1,724 views &middot; watched 10.4s &middot; 2026-05-16 &middot; <a href="https://www.instagram.com/reel/DYal9MrDJh9/" target="_blank">open &#8599;</a></div>
+      </div>
+    </div>
+    <div class="rrow">
+      <span class="rk" style="background:var(--good)">#14</span>
+      <div style="flex:1">
+        <div class="cap2">&ldquo;The best person in your life. #ScarredTruth&rdquo;</div>
+        <div class="meta">score <b style="color:var(--ink)">72</b> &middot; 33.5% skip &middot; <b style="color:var(--ink)">8.7</b> shares/1k (13 shares) &middot; 1,500 views &middot; watched 8.9s &middot; 2026-05-16 &middot; <a href="https://www.instagram.com/reel/DYZ5oqmEwhe/" target="_blank">open &#8599;</a></div>
+      </div>
+    </div>
+    <div class="rrow">
+      <span class="rk" style="background:var(--good)">#15</span>
+      <div style="flex:1">
+        <div class="cap2">&ldquo;This will probably get me canceled, but it's the truth, so here we go. All religions are m&rdquo;</div>
+        <div class="meta">score <b style="color:var(--ink)">71</b> &middot; 38.0% skip &middot; <b style="color:var(--ink)">29.0</b> shares/1k (140 shares) &middot; 4,832 views &middot; watched 23.7s &middot; 2026-06-22 &middot; <a href="https://www.instagram.com/reel/DZ5KZrED-1u/" target="_blank">open &#8599;</a></div>
+      </div>
+    </div>
+    <div class="rrow">
+      <span class="rk" style="background:var(--good)">#16</span>
+      <div style="flex:1">
+        <div class="cap2">&ldquo;I don’t care how stupid it sounds, you need to hear this. When you start feeling sorry for&rdquo;</div>
+        <div class="meta">score <b style="color:var(--ink)">70</b> &middot; 19.3% skip &middot; <b style="color:var(--ink)">3.7</b> shares/1k (3 shares) &middot; 804 views &middot; watched 22.0s &middot; 2026-04-11 &middot; <a href="https://www.instagram.com/reel/DW-6kK0MJQ0/" target="_blank">open &#8599;</a></div>
+      </div>
+    </div>
+    <div class="rrow">
+      <span class="rk" style="background:var(--good)">#17</span>
+      <div style="flex:1">
+        <div class="cap2">&ldquo;My problem is I don't want to date people. I want to date my wife, but to meet my wife, I&rdquo;</div>
+        <div class="meta">score <b style="color:var(--ink)">70</b> &middot; 27.4% skip &middot; <b style="color:var(--ink)">4.5</b> shares/1k (21 shares) &middot; 4,655 views &middot; watched 35.7s &middot; 2026-06-12 &middot; <a href="https://www.instagram.com/reel/DZe1CBMANJc/" target="_blank">open &#8599;</a></div>
+      </div>
+    </div>
+    <div class="rrow">
+      <span class="rk" style="background:var(--good)">#18</span>
+      <div style="flex:1">
+        <div class="cap2">&ldquo;Ask a man what he thinks a good woman is, and he'll describe an unpaid maid: someone who c&rdquo;</div>
+        <div class="meta">score <b style="color:var(--ink)">69</b> &middot; 37.8% skip &middot; <b style="color:var(--ink)">14.0</b> shares/1k (70 shares) &middot; 5,014 views &middot; watched 24.2s &middot; 2026-06-29 &middot; <a href="https://www.instagram.com/reel/DaLODuYCBEw/" target="_blank">open &#8599;</a></div>
+      </div>
+    </div>
+    <div class="rrow">
+      <span class="rk" style="background:var(--good)">#19</span>
+      <div style="flex:1">
+        <div class="cap2">&ldquo;Respectfully, I don't go above and beyond for people anymore. I meet them exactly where th&rdquo;</div>
+        <div class="meta">score <b style="color:var(--ink)">68</b> &middot; 37.5% skip &middot; <b style="color:var(--ink)">12.0</b> shares/1k (80 shares) &middot; 6,665 views &middot; watched 17.2s &middot; 2026-06-02 &middot; <a href="https://www.instagram.com/reel/DZFFFfsCug6/" target="_blank">open &#8599;</a></div>
+      </div>
+    </div>
+    <div class="rrow">
+      <span class="rk" style="background:var(--good)">#20</span>
+      <div style="flex:1">
+        <div class="cap2">&ldquo;Be very careful if you had an amazing weekend with someone and you felt like there was so&rdquo;</div>
+        <div class="meta">score <b style="color:var(--ink)">66</b> &middot; 28.1% skip &middot; <b style="color:var(--ink)">4.0</b> shares/1k (18 shares) &middot; 4,501 views &middot; watched 17.4s &middot; 2026-06-04 &middot; <a href="https://www.instagram.com/reel/DZKOrAmFVmq/" target="_blank">open &#8599;</a></div>
+      </div>
+    </div>
+    </div>
+    <div>
+      <div class="colhead crit">&#9660; BOTTOM 20 &mdash; lost people AND nobody shared</div>
+    <div class="rrow">
+      <span class="rk" style="background:var(--crit)">#57</span>
+      <div style="flex:1">
+        <div class="cap2">&ldquo;How do you change people who don't want to be changed? I've been pouring everything I am i&rdquo;</div>
+        <div class="meta">score <b style="color:var(--ink)">28</b> &middot; 44.9% skip &middot; <b style="color:var(--ink)">3.9</b> shares/1k (10 shares) &middot; 2,548 views &middot; watched 14.2s &middot; 2026-06-19 &middot; <a href="https://www.instagram.com/reel/DZw2mLeAUT4/" target="_blank">open &#8599;</a></div>
+      </div>
+    </div>
+    <div class="rrow">
+      <span class="rk" style="background:var(--crit)">#58</span>
+      <div style="flex:1">
+        <div class="cap2">&ldquo;My problems require God. Your problems require a group chat. #ScarredTruth&rdquo;</div>
+        <div class="meta">score <b style="color:var(--ink)">27</b> &middot; 39.4% skip &middot; <b style="color:var(--ink)">1.6</b> shares/1k (3 shares) &middot; 1,900 views &middot; watched 12.2s &middot; 2026-05-22 &middot; <a href="https://www.instagram.com/reel/DYowZXdjNV1/" target="_blank">open &#8599;</a></div>
+      </div>
+    </div>
+    <div class="rrow">
+      <span class="rk" style="background:var(--crit)">#59</span>
+      <div style="flex:1">
+        <div class="cap2">&ldquo;Starting over is not falling behind. You want doors to open? Then become the key.&rdquo;</div>
+        <div class="meta">score <b style="color:var(--ink)">27</b> &middot; 41.9% skip &middot; <b style="color:var(--ink)">2.9</b> shares/1k (2 shares) &middot; 690 views &middot; watched 13.7s &middot; 2026-07-09 &middot; <a href="https://www.instagram.com/reel/Dak5gwVgO2r/" target="_blank">open &#8599;</a></div>
+      </div>
+    </div>
+    <div class="rrow">
+      <span class="rk" style="background:var(--crit)">#60</span>
+      <div style="flex:1">
+        <div class="cap2">&ldquo;When the door in front of you that you thought you were going to walk through slams in you&rdquo;</div>
+        <div class="meta">score <b style="color:var(--ink)">27</b> &middot; 42.9% skip &middot; <b style="color:var(--ink)">3.3</b> shares/1k (12 shares) &middot; 3,657 views &middot; watched 14.4s &middot; 2026-06-01 &middot; <a href="https://www.instagram.com/reel/DZCgTMRFeVX/" target="_blank">open &#8599;</a></div>
+      </div>
+    </div>
+    <div class="rrow">
+      <span class="rk" style="background:var(--crit)">#61</span>
+      <div style="flex:1">
+        <div class="cap2">&ldquo;Honesty might cost you your current comfort zone, but pretending will cost you your entire&rdquo;</div>
+        <div class="meta">score <b style="color:var(--ink)">25</b> &middot; 46.5% skip &middot; <b style="color:var(--ink)">3.5</b> shares/1k (8 shares) &middot; 2,309 views &middot; watched 15.0s &middot; 2026-05-24 &middot; <a href="https://www.instagram.com/reel/DYt5-TznXbt/" target="_blank">open &#8599;</a></div>
+      </div>
+    </div>
+    <div class="rrow">
+      <span class="rk" style="background:var(--crit)">#62</span>
+      <div style="flex:1">
+        <div class="cap2">&ldquo;If you're in a waiting season, this is for you. Okay, I was shocked when I found this out.&rdquo;</div>
+        <div class="meta">score <b style="color:var(--ink)">23</b> &middot; 38.4% skip &middot; <b style="color:var(--ink)">0.0</b> shares/1k (0 shares) &middot; 880 views &middot; watched 18.7s &middot; 2026-07-08 &middot; <a href="https://www.instagram.com/reel/DaiSFJXlTeV/" target="_blank">open &#8599;</a></div>
+      </div>
+    </div>
+    <div class="rrow">
+      <span class="rk" style="background:var(--crit)">#63</span>
+      <div style="flex:1">
+        <div class="cap2">&ldquo;Some people need a reason to feel at peace. I just needed the sea and a coffee.&rdquo;</div>
+        <div class="meta">score <b style="color:var(--ink)">23</b> &middot; 43.2% skip &middot; <b style="color:var(--ink)">2.7</b> shares/1k (10 shares) &middot; 3,725 views &middot; watched 9.6s &middot; 2026-05-30 &middot; <a href="https://www.instagram.com/reel/DY9WsCejYlA/" target="_blank">open &#8599;</a></div>
+      </div>
+    </div>
+    <div class="rrow">
+      <span class="rk" style="background:var(--crit)">#64</span>
+      <div style="flex:1">
+        <div class="cap2">&ldquo;Stop arguing. Your SILENCE is winning.&rdquo;</div>
+        <div class="meta">score <b style="color:var(--ink)">23</b> &middot; 58.2% skip &middot; <b style="color:var(--ink)">4.2</b> shares/1k (3 shares) &middot; 707 views &middot; watched 11.4s &middot; 2026-05-06 &middot; <a href="https://www.instagram.com/reel/DX-fIWzjAs3/" target="_blank">open &#8599;</a></div>
+      </div>
+    </div>
+    <div class="rrow">
+      <span class="rk" style="background:var(--crit)">#65</span>
+      <div style="flex:1">
+        <div class="cap2">&ldquo;Whatever it is — ignore it.&rdquo;</div>
+        <div class="meta">score <b style="color:var(--ink)">22</b> &middot; 38.7% skip &middot; <b style="color:var(--ink)">0.0</b> shares/1k (0 shares) &middot; 421 views &middot; watched 8.7s &middot; 2026-04-29 &middot; <a href="https://www.instagram.com/reel/DXtUfRhj907/" target="_blank">open &#8599;</a></div>
+      </div>
+    </div>
+    <div class="rrow">
+      <span class="rk" style="background:var(--crit)">#66</span>
+      <div style="flex:1">
+        <div class="cap2">&ldquo;Just to be clear.&rdquo;</div>
+        <div class="meta">score <b style="color:var(--ink)">20</b> &middot; 40.5% skip &middot; <b style="color:var(--ink)">0.0</b> shares/1k (0 shares) &middot; 589 views &middot; watched 6.3s &middot; 2026-04-29 &middot; <a href="https://www.instagram.com/reel/DXuLWy-AY7F/" target="_blank">open &#8599;</a></div>
+      </div>
+    </div>
+    <div class="rrow">
+      <span class="rk" style="background:var(--crit)">#67</span>
+      <div style="flex:1">
+        <div class="cap2">&ldquo;Can you just be your weird self?&rdquo;</div>
+        <div class="meta">score <b style="color:var(--ink)">20</b> &middot; 43.6% skip &middot; <b style="color:var(--ink)">2.1</b> shares/1k (3 shares) &middot; 1,415 views &middot; watched 8.1s &middot; 2026-05-15 &middot; <a href="https://www.instagram.com/reel/DYXmuO6CSwF/" target="_blank">open &#8599;</a></div>
+      </div>
+    </div>
+    <div class="rrow">
+      <span class="rk" style="background:var(--crit)">#68</span>
+      <div style="flex:1">
+        <div class="cap2">&ldquo;I read this quote and it stopped me cold.&rdquo;</div>
+        <div class="meta">score <b style="color:var(--ink)">18</b> &middot; 40.7% skip &middot; <b style="color:var(--ink)">0.0</b> shares/1k (0 shares) &middot; 753 views &middot; watched 8.2s &middot; 2026-04-28 &middot; <a href="https://www.instagram.com/reel/DXrmj29lWK2/" target="_blank">open &#8599;</a></div>
+      </div>
+    </div>
+    <div class="rrow">
+      <span class="rk" style="background:var(--crit)">#69</span>
+      <div style="flex:1">
+        <div class="cap2">&ldquo;I just heard somebody say. #ScarredTruth&rdquo;</div>
+        <div class="meta">score <b style="color:var(--ink)">18</b> &middot; 41.7% skip &middot; <b style="color:var(--ink)">0.5</b> shares/1k (1 shares) &middot; 1,828 views &middot; watched 7.7s &middot; 2026-05-17 &middot; <a href="https://www.instagram.com/reel/DYbc5wZknQZ/" target="_blank">open &#8599;</a></div>
+      </div>
+    </div>
+    <div class="rrow">
+      <span class="rk" style="background:var(--crit)">#70</span>
+      <div style="flex:1">
+        <div class="cap2">&ldquo;You can pass the pain down or absorb it. I almost did.&rdquo;</div>
+        <div class="meta">score <b style="color:var(--ink)">17</b> &middot; 58.7% skip &middot; <b style="color:var(--ink)">3.0</b> shares/1k (3 shares) &middot; 985 views &middot; watched 9.5s &middot; 2026-05-12 &middot; <a href="https://www.instagram.com/reel/DYN9jI2mY91/" target="_blank">open &#8599;</a></div>
+      </div>
+    </div>
+    <div class="rrow">
+      <span class="rk" style="background:var(--crit)">#71</span>
+      <div style="flex:1">
+        <div class="cap2">&ldquo;Stop trying to earn love.&rdquo;</div>
+        <div class="meta">score <b style="color:var(--ink)">11</b> &middot; 51.2% skip &middot; <b style="color:var(--ink)">1.3</b> shares/1k (1 shares) &middot; 799 views &middot; watched 9.0s &middot; 2026-05-08 &middot; <a href="https://www.instagram.com/reel/DYDot5kDxRn/" target="_blank">open &#8599;</a></div>
+      </div>
+    </div>
+    <div class="rrow">
+      <span class="rk" style="background:var(--crit)">#72</span>
+      <div style="flex:1">
+        <div class="cap2">&ldquo;Stop begging for love.&rdquo;</div>
+        <div class="meta">score <b style="color:var(--ink)">11</b> &middot; 51.3% skip &middot; <b style="color:var(--ink)">1.4</b> shares/1k (1 shares) &middot; 700 views &middot; watched 7.6s &middot; 2026-05-01 &middot; <a href="https://www.instagram.com/reel/DXxnFQaEvtS/" target="_blank">open &#8599;</a></div>
+      </div>
+    </div>
+    <div class="rrow">
+      <span class="rk" style="background:var(--crit)">#73</span>
+      <div style="flex:1">
+        <div class="cap2">&ldquo;You want to reach out. Stop.&rdquo;</div>
+        <div class="meta">score <b style="color:var(--ink)">11</b> &middot; 57.5% skip &middot; <b style="color:var(--ink)">1.7</b> shares/1k (1 shares) &middot; 601 views &middot; watched 6.5s &middot; 2026-04-30 &middot; <a href="https://www.instagram.com/reel/DXv5OPNEgb8/" target="_blank">open &#8599;</a></div>
+      </div>
+    </div>
+    <div class="rrow">
+      <span class="rk" style="background:var(--crit)">#74</span>
+      <div style="flex:1">
+        <div class="cap2">&ldquo;You may not agree with this.&rdquo;</div>
+        <div class="meta">score <b style="color:var(--ink)">8</b> &middot; 47.6% skip &middot; <b style="color:var(--ink)">0.0</b> shares/1k (0 shares) &middot; 621 views &middot; watched 10.7s &middot; 2026-05-05 &middot; <a href="https://www.instagram.com/reel/DX9oIhzFSe-/" target="_blank">open &#8599;</a></div>
+      </div>
+    </div>
+    <div class="rrow">
+      <span class="rk" style="background:var(--crit)">#75</span>
+      <div style="flex:1">
+        <div class="cap2">&ldquo;You don't scroll because you're bored.&rdquo;</div>
+        <div class="meta">score <b style="color:var(--ink)">7</b> &middot; 48.2% skip &middot; <b style="color:var(--ink)">0.0</b> shares/1k (0 shares) &middot; 676 views &middot; watched 7.9s &middot; 2026-05-06 &middot; <a href="https://www.instagram.com/reel/DX_WJf2D_50/" target="_blank">open &#8599;</a></div>
+      </div>
+    </div>
+    <div class="rrow">
+      <span class="rk" style="background:var(--crit)">#76</span>
+      <div style="flex:1">
+        <div class="cap2">&ldquo;Stop calling basic effort a green flag.&rdquo;</div>
+        <div class="meta">score <b style="color:var(--ink)">5</b> &middot; 53.0% skip &middot; <b style="color:var(--ink)">0.0</b> shares/1k (0 shares) &middot; 492 views &middot; watched 8.7s &middot; 2026-04-30 &middot; <a href="https://www.instagram.com/reel/DXvCStRkqSZ/" target="_blank">open &#8599;</a></div>
+      </div>
+    </div>
+    </div>
+  </div>
+
+  <h2>The patterns &mdash; what changed once shares entered the picture</h2>
+  <div class="patterns">
+    <div class="pat good"><h3>What the top 20 do</h3>
+      <ul>
+        <li><b>The hook holds them; the take makes them share.</b> Nearly every top-20 reel pairs a mid-thought, person-first opener with one strong, defensible opinion someone would send to a friend.
+          <span class="eg">&ldquo;Oh, I forgave you. I just don't want you near me anymore.&rdquo; &middot; &ldquo;If they're already calling you the problem, then be the problem.&rdquo; &middot; &ldquo;No offense, but if I would have known&hellip;&rdquo;</span></li>
+        <li><b>&ldquo;You&rdquo; works when it invites, dies when it commands.</b> The top 20 has &ldquo;you&rdquo; openers &mdash; but they're questions and permissions, not orders.
+          <span class="eg">&ldquo;Do you want to know the secret to never worrying again?&rdquo; held 70% AND ran 15 shares/1k.</span></li>
+        <li><b>The share is the viewer saying &ldquo;this is me&rdquo; or &ldquo;this is you.&rdquo;</b> Sendable reels give her a line she can forward as a message she couldn't write herself.</li>
+        <li><b>Face fills the frame at second zero.</b> Unchanged from the first cut: tight close-up, eyes near the lens, bold title card. Wide fireplace shots at second 0 still lose.</li>
+      </ul>
+    </div>
+    <div class="pat crit"><h3>What the bottom 20 do</h3>
+      <ul>
+        <li><b>Commands fail both dials.</b> Every &ldquo;Stop&hellip;&rdquo; reel is still here &mdash; people skip a command AND nobody forwards an order. Worst reel on the account: 53% skip, zero shares.
+          <span class="eg">&ldquo;Stop begging for love.&rdquo; &middot; &ldquo;Stop arguing.&rdquo; &middot; &ldquo;You want to reach out. Stop.&rdquo;</span></li>
+        <li><b>Comfort without a take doesn't travel.</b> Gentle reassurance lines hold okay but earn near-zero shares &mdash; there's nothing in them to send.
+          <span class="eg">&ldquo;If you're in a waiting season, this is for you&rdquo; &mdash; 0 shares. &ldquo;Starting over is not falling behind&rdquo; &mdash; 2.9/1k.</span></li>
+        <li><b>Slogans are recognizable, so they're skippable and unsendable.</b> Short generic lines (&ldquo;Just to be clear.&rdquo; &middot; &ldquo;Whatever it is &mdash; ignore it.&rdquo;) fail exactly like the first cut said &mdash; shares just make it more obvious.</li>
+        <li><b>The era pattern holds.</b> Most of the bottom 20 is still late Apr&ndash;May, the command-slogan period. Format, not luck.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="patterns">
+    <div class="pat good"><h3>&#9889; The biggest news: the rewrite queue (shared but leaky)</h3>
+      <ul>
+        <li>Some reels have a <b>weak first 3 seconds but a top-decile share rate</b> &mdash; the content already works, only the hook is broken. Fix the opener and these are top-5 material:</li>
+        <li><b>&ldquo;This will probably get me canceled&hellip;&rdquo;</b> (religion) &mdash; 29 shares/1k, our best ever, but 38% skip.</li>
+        <li><b>&ldquo;Ask a man what he thinks a good woman is&hellip; an unpaid maid&rdquo;</b> &mdash; 14/1k, 37.8% skip.</li>
+        <li><b>&ldquo;Respectfully, I don't go above and beyond for people anymore&rdquo;</b> &mdash; 12/1k, 37.5% skip.</li>
+        <li><b>&ldquo;I made this for the days when the noise in your head gets too loud&rdquo;</b> &mdash; 11/1k, 36.4% skip.</li>
+        <li><b>&ldquo;The Bible is so clear on one thing: do not look back&rdquo;</b> &mdash; 8.5/1k, 41% skip.</li>
+      </ul>
+    </div>
+    <div class="pat crit"><h3>The reverse trap: held but inert</h3>
+      <ul>
+        <li>Reels with a <b>great skip rate and almost no shares</b> &mdash; the hook does its job, then the reel gives her nothing to send. Add one strong take to this shape and it's complete:</li>
+        <li><b>Cape Town</b> &mdash; 20.8% skip (2nd best hook ever) but 1.0 shares/1k. The old report's hero; the shares lens demotes it out of the top 20.</li>
+        <li><b>&ldquo;People aren't attracted to a built physique&hellip;&rdquo;</b> &mdash; 27.2% skip, 2.2/1k.</li>
+        <li><b>&ldquo;Sorry for texting back instantly&rdquo;</b> &mdash; 30.2% skip, 0.9/1k. Relatable, hooky, forgettable.</li>
+        <li>Lesson: <b>a hook that only entertains buys 3 seconds and nothing else.</b> Every reel needs the sendable line, not just the grabby opener.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="ba">
+    <b style="color:var(--ink)">Same idea, both ways</b>
+    <p style="font-size:13.5px;color:var(--muted);margin:6px 0 12px">How the losing opener converts to the winning shape (direction, not final copy):</p>
+    <div class="row">
+      <div class="before"><span class="tag">How we opened it (58.2% skipped)</span>&ldquo;Stop arguing. Your SILENCE is winning.&rdquo;</div>
+      <div class="after"><span class="tag">The winning shape</span>&ldquo;I don't argue anymore. Not because I got calm. Because winning was costing me the whole room.&rdquo;</div>
+    </div>
+  </div>
+
+  <h2>For Zane &mdash; what to change this week</h2>
+  <div class="actions"><ul>
+    <li><b>Rewrite the 5 leaky hooks first.</b> The rewrite queue above already earns top-decile shares &mdash; give each a mid-thought, first-person opener (the winning shape below) and re-run the theme as new reels. Cheapest wins on the whole account.</li>
+    <li><b>Every reel needs both jobs before it ships:</b> a hook that holds (mid-thought, person-first, one concrete detail, no commands) AND one sendable line &mdash; the sentence she forwards to a friend. If the script has no sendable line, it's not done.</li>
+    <li><b>Kill the command opener &mdash; now with double the evidence.</b> Commands get skipped AND never shared. No reel opens with &ldquo;Stop&hellip;&rdquo;, &ldquo;You need to&hellip;&rdquo; or any order.</li>
+    <li><b>First 3 seconds = tight close-up + title card.</b> Unchanged: no wide establishing shots at second zero.</li>
+    <li><b>The weekly gate is now two numbers:</b> skip under 33% (stretch: 28%) AND shares at or above 5/1k (stretch: 7/1k, our top-20 line). Both come free from the API per reel.</li>
+    <li><b>Check July.</b> Skip median has slid to 41% and the two newest reels run 0&ndash;2.9 shares/1k. Pull the July hooks against this list before writing next week's batch.</li>
+  </ul></div>
+
+  <div class="caveats"><b>Honest caveats:</b> (1) The bottom 20 clusters in late Apr&ndash;May, when views were also lower &mdash; era and format are tangled; the fix list bets on format, the part we control. (2) Share rate on low-view reels (~400&ndash;900 views) is very noisy &mdash; 0 shares on 421 views could be bad luck; treat sub-1k-view rows as weak evidence. (3) The two mega-viral reels got most views from non-followers, which can inflate or deflate share rate vs normal reels &mdash; their ranks are indicative, not precise. (4) Skip rate exists for reels only. (5) Shares/1k uses total views as the base &mdash; consistent across all 76 reels, so the ranking is fair even if the absolute rate isn't comparable to other accounts.</div>
+
+  
+
+  <details><summary>&#9654; Full table &mdash; all 76 reels ranked by hook score</summary>
+    <div class="tablewrap">
+    <table>
+      <tr><th>#</th><th>date</th><th style="text-align:right">score</th><th style="text-align:right">skip</th>
+          <th style="text-align:right">sh/1k</th><th style="text-align:right">shares</th><th style="text-align:right">views</th>
+          <th style="text-align:right">avg watch</th><th>opener (caption)</th><th></th></tr>
+      <tr><td class='num'>1</td><td>2026-06-28</td><td class='num'><b>90</b></td><td class='num'>26.2%</td><td class='num'>11.4</td><td class='num'>52</td><td class='num'>4,578</td><td class='num'>16.8s</td><td class='cap'>No offense, but if I would have known how everything would turn out, I would ignore you th</td><td><a href='https://www.instagram.com/reel/DaIpkWVE6Gc/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>2</td><td>2026-06-05</td><td class='num'><b>88</b></td><td class='num'>30.2%</td><td class='num'>15.0</td><td class='num'>71</td><td class='num'>4,728</td><td class='num'>18.6s</td><td class='cap'>Do you want to know the secret to never worrying again? Here it is, 100% of the time: neve</td><td><a href='https://www.instagram.com/reel/DZMzdq9jzUw/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>3</td><td>2026-05-18</td><td class='num'><b>88</b></td><td class='num'>30.4%</td><td class='num'>20.9</td><td class='num'>11,626</td><td class='num'>557,386</td><td class='num'>23.8s</td><td class='cap'>Oh, I forgave you. I just don't want you near me anymore. People confuse forgiveness with</td><td><a href='https://www.instagram.com/reel/DYedKHoCfwY/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>4</td><td>2026-06-08</td><td class='num'><b>82</b></td><td class='num'>23.4%</td><td class='num'>7.1</td><td class='num'>33</td><td class='num'>4,620</td><td class='num'>14.0s</td><td class='cap'>I don't have the energy anymore to be anything other than who I am. Pretending to care abo</td><td><a href='https://www.instagram.com/reel/DZUh2BEDRvl/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>5</td><td>2026-06-20</td><td class='num'><b>82</b></td><td class='num'>29.6%</td><td class='num'>9.3</td><td class='num'>24</td><td class='num'>2,576</td><td class='num'>18.3s</td><td class='cap'>After years of painstaking research, I’ve found the key to joy.  It’s everyone around you</td><td><a href='https://www.instagram.com/reel/DZ0J4m2spK4/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>6</td><td>2026-06-10</td><td class='num'><b>82</b></td><td class='num'>31.3%</td><td class='num'>11.9</td><td class='num'>51</td><td class='num'>4,295</td><td class='num'>29.1s</td><td class='cap'>Every part of your life is designed to test you to see if you choose yourself.</td><td><a href='https://www.instagram.com/reel/DZZrb8knTPC/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>7</td><td>2026-06-11</td><td class='num'><b>80</b></td><td class='num'>32.3%</td><td class='num'>11.9</td><td class='num'>97</td><td class='num'>8,159</td><td class='num'>27.9s</td><td class='cap'>If they're already calling you the problem, then be the problem.</td><td><a href='https://www.instagram.com/reel/DZcQRPOiv6q/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>8</td><td>2026-06-27</td><td class='num'><b>79</b></td><td class='num'>30.5%</td><td class='num'>9.4</td><td class='num'>45</td><td class='num'>4,765</td><td class='num'>19.0s</td><td class='cap'>I date to die together, so leave me alone if you think otherwise, because that is literall</td><td><a href='https://www.instagram.com/reel/DaGDsp_AbwV/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>9</td><td>2026-06-27</td><td class='num'><b>78</b></td><td class='num'>35.3%</td><td class='num'>16.7</td><td class='num'>5,165</td><td class='num'>308,523</td><td class='num'>18.5s</td><td class='cap'>Somebody did you wrong. Now you're up at night, planning what you'd say back.</td><td><a href='https://www.instagram.com/reel/DaGs4eDjQzy/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>10</td><td>2026-05-31</td><td class='num'><b>77</b></td><td class='num'>32.6%</td><td class='num'>11.2</td><td class='num'>46</td><td class='num'>4,097</td><td class='num'>21.4s</td><td class='cap'>You'll never complain again after I read you this quote. If everyone in the world took the</td><td><a href='https://www.instagram.com/reel/DY_7fi2AvYi/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>11</td><td>2026-06-09</td><td class='num'><b>76</b></td><td class='num'>29.6%</td><td class='num'>7.6</td><td class='num'>34</td><td class='num'>4,501</td><td class='num'>32.6s</td><td class='cap'>Ladies, you need to be on the lookout for great green flags. You spend way too much time f</td><td><a href='https://www.instagram.com/reel/DZXGp3VANmN/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>12</td><td>2026-05-23</td><td class='num'><b>73</b></td><td class='num'>35.5%</td><td class='num'>11.7</td><td class='num'>34</td><td class='num'>2,899</td><td class='num'>29.0s</td><td class='cap'>Once you taste a drama-free life, your tolerance for BS drops to absolute zero. Who relate</td><td><a href='https://www.instagram.com/reel/DYrVIUHkqfq/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>13</td><td>2026-05-16</td><td class='num'><b>72</b></td><td class='num'>28.2%</td><td class='num'>5.2</td><td class='num'>9</td><td class='num'>1,724</td><td class='num'>10.4s</td><td class='cap'>I need you all to repeat after me. CONTROL. ALT. DELETE. CONTROL you. Alter your thinking.</td><td><a href='https://www.instagram.com/reel/DYal9MrDJh9/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>14</td><td>2026-05-16</td><td class='num'><b>72</b></td><td class='num'>33.5%</td><td class='num'>8.7</td><td class='num'>13</td><td class='num'>1,500</td><td class='num'>8.9s</td><td class='cap'>The best person in your life. #ScarredTruth</td><td><a href='https://www.instagram.com/reel/DYZ5oqmEwhe/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>15</td><td>2026-06-22</td><td class='num'><b>71</b></td><td class='num'>38.0%</td><td class='num'>29.0</td><td class='num'>140</td><td class='num'>4,832</td><td class='num'>23.7s</td><td class='cap'>This will probably get me canceled, but it's the truth, so here we go. All religions are m</td><td><a href='https://www.instagram.com/reel/DZ5KZrED-1u/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>16</td><td>2026-04-11</td><td class='num'><b>70</b></td><td class='num'>19.3%</td><td class='num'>3.7</td><td class='num'>3</td><td class='num'>804</td><td class='num'>22.0s</td><td class='cap'>I don’t care how stupid it sounds, you need to hear this. When you start feeling sorry for</td><td><a href='https://www.instagram.com/reel/DW-6kK0MJQ0/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>17</td><td>2026-06-12</td><td class='num'><b>70</b></td><td class='num'>27.4%</td><td class='num'>4.5</td><td class='num'>21</td><td class='num'>4,655</td><td class='num'>35.7s</td><td class='cap'>My problem is I don't want to date people. I want to date my wife, but to meet my wife, I</td><td><a href='https://www.instagram.com/reel/DZe1CBMANJc/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>18</td><td>2026-06-29</td><td class='num'><b>69</b></td><td class='num'>37.8%</td><td class='num'>14.0</td><td class='num'>70</td><td class='num'>5,014</td><td class='num'>24.2s</td><td class='cap'>Ask a man what he thinks a good woman is, and he'll describe an unpaid maid: someone who c</td><td><a href='https://www.instagram.com/reel/DaLODuYCBEw/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>19</td><td>2026-06-02</td><td class='num'><b>68</b></td><td class='num'>37.5%</td><td class='num'>12.0</td><td class='num'>80</td><td class='num'>6,665</td><td class='num'>17.2s</td><td class='cap'>Respectfully, I don't go above and beyond for people anymore. I meet them exactly where th</td><td><a href='https://www.instagram.com/reel/DZFFFfsCug6/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>20</td><td>2026-06-04</td><td class='num'><b>66</b></td><td class='num'>28.1%</td><td class='num'>4.0</td><td class='num'>18</td><td class='num'>4,501</td><td class='num'>17.4s</td><td class='cap'>Be very careful if you had an amazing weekend with someone and you felt like there was so</td><td><a href='https://www.instagram.com/reel/DZKOrAmFVmq/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>21</td><td>2026-07-01</td><td class='num'><b>66</b></td><td class='num'>35.9%</td><td class='num'>8.7</td><td class='num'>42</td><td class='num'>4,845</td><td class='num'>16.5s</td><td class='cap'>Listen, if a man can ignore you for an entire day like you don't exist, stop making excuse</td><td><a href='https://www.instagram.com/reel/DaQQoSzjg_2/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>22</td><td>2026-06-30</td><td class='num'><b>66</b></td><td class='num'>36.4%</td><td class='num'>11.0</td><td class='num'>29</td><td class='num'>2,625</td><td class='num'>19.5s</td><td class='cap'>I made this for the days when the noise in your head gets a little too loud and you tempor</td><td><a href='https://www.instagram.com/reel/DaNtcFIAfk8/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>23</td><td>2026-06-07</td><td class='num'><b>64</b></td><td class='num'>35.2%</td><td class='num'>6.9</td><td class='num'>45</td><td class='num'>6,476</td><td class='num'>17.9s</td><td class='cap'>if you intentionally delay your replies just to play mind games, you have a psychological</td><td><a href='https://www.instagram.com/reel/DZSIJ3mD8Xo/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>24</td><td>2026-06-26</td><td class='num'><b>63</b></td><td class='num'>30.2%</td><td class='num'>4.4</td><td class='num'>22</td><td class='num'>4,969</td><td class='num'>21.5s</td><td class='cap'>She's not a gold digger just because she wants you to pay for dinner. Gold diggers go afte</td><td><a href='https://www.instagram.com/reel/DaDXZsmDwn8/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>25</td><td>2026-06-25</td><td class='num'><b>63</b></td><td class='num'>32.7%</td><td class='num'>5.3</td><td class='num'>19</td><td class='num'>3,554</td><td class='num'>19.6s</td><td class='cap'>I need you to lock in. I need you to lock in because missing someone is not evidence of lo</td><td><a href='https://www.instagram.com/reel/DaA3T25EaVy/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>26</td><td>2026-06-06</td><td class='num'><b>62</b></td><td class='num'>27.3%</td><td class='num'>2.9</td><td class='num'>18</td><td class='num'>6,111</td><td class='num'>16.3s</td><td class='cap'>I love when people are saying ooooo it's always about money with you, isn't it? What the f</td><td><a href='https://www.instagram.com/reel/DZPYQSPEiG2/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>27</td><td>2026-05-28</td><td class='num'><b>62</b></td><td class='num'>36.0%</td><td class='num'>8.1</td><td class='num'>25</td><td class='num'>3,077</td><td class='num'>28.2s</td><td class='cap'>If you've ever wondered why having more doesn't make people happy, I want to tell you a st</td><td><a href='https://www.instagram.com/reel/DY4NHLNCiYK/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>28</td><td>2026-05-02</td><td class='num'><b>62</b></td><td class='num'>40.6%</td><td class='num'>12.1</td><td class='num'>6</td><td class='num'>497</td><td class='num'>14.9s</td><td class='cap'>It takes ZERO ENERGY to be you.</td><td><a href='https://www.instagram.com/reel/DX0L5y1iP_i/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>29</td><td>2026-06-25</td><td class='num'><b>61</b></td><td class='num'>35.5%</td><td class='num'>6.1</td><td class='num'>27</td><td class='num'>4,393</td><td class='num'>20.1s</td><td class='cap'>One of my favorite phrases is: 'Don't make your problems my problems.' People hear that an</td><td><a href='https://www.instagram.com/reel/DZ_0PtVn0AE/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>30</td><td>2026-05-28</td><td class='num'><b>60</b></td><td class='num'>27.2%</td><td class='num'>2.2</td><td class='num'>12</td><td class='num'>5,379</td><td class='num'>10.1s</td><td class='cap'>People aren’t attracted to a built physique because of how it looks.</td><td><a href='https://www.instagram.com/reel/DY4uGXeseLm/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>31</td><td>2026-07-03</td><td class='num'><b>59</b></td><td class='num'>42.8%</td><td class='num'>27.1</td><td class='num'>57</td><td class='num'>2,106</td><td class='num'>20.2s</td><td class='cap'>If a person laughs too much at silly things, deep inside they are lonely.</td><td><a href='https://www.instagram.com/reel/DaVbQeWDn3z/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>32</td><td>2026-06-21</td><td class='num'><b>58</b></td><td class='num'>39.3%</td><td class='num'>8.9</td><td class='num'>27</td><td class='num'>3,021</td><td class='num'>24.2s</td><td class='cap'>One of the most tragic stories I hear from my clients too often is that they were with a m</td><td><a href='https://www.instagram.com/reel/DZ2hJYiiaZx/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>33</td><td>2026-05-30</td><td class='num'><b>57</b></td><td class='num'>28.0%</td><td class='num'>2.1</td><td class='num'>7</td><td class='num'>3,292</td><td class='num'>11.9s</td><td class='cap'>It doesn't make sense to continue wanting something if you're not willing to do what it ta</td><td><a href='https://www.instagram.com/reel/DY-pGdPCgMz/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>34</td><td>2026-05-29</td><td class='num'><b>57</b></td><td class='num'>36.0%</td><td class='num'>5.7</td><td class='num'>6,255</td><td class='num'>1,097,825</td><td class='num'>8.2s</td><td class='cap'>If a text can take her, she was never yours. I want someone who stays — not someone I have</td><td><a href='https://www.instagram.com/reel/DY6x5ASn7yj/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>35</td><td>2026-07-04</td><td class='num'><b>56</b></td><td class='num'>36.8%</td><td class='num'>6.5</td><td class='num'>18</td><td class='num'>2,763</td><td class='num'>21.0s</td><td class='cap'>See, this is the problem: you can't have it both ways. You can't expect a traditional woma</td><td><a href='https://www.instagram.com/reel/DaYGdAoDudT/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>36</td><td>2026-05-27</td><td class='num'><b>56</b></td><td class='num'>38.9%</td><td class='num'>8.5</td><td class='num'>25</td><td class='num'>2,942</td><td class='num'>14.9s</td><td class='cap'>I just read something called the Law of Assumption, and it completely changed the way my b</td><td><a href='https://www.instagram.com/reel/DY1oT6iEe5_/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>37</td><td>2026-06-03</td><td class='num'><b>55</b></td><td class='num'>20.8%</td><td class='num'>1.0</td><td class='num'>5</td><td class='num'>4,908</td><td class='num'>23.4s</td><td class='cap'>I've been sick in Cape Town for the last couple of days, and it got me thinking about Inst</td><td><a href='https://www.instagram.com/reel/DZIaQvzESDD/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>38</td><td>2026-05-19</td><td class='num'><b>54</b></td><td class='num'>29.2%</td><td class='num'>1.9</td><td class='num'>3</td><td class='num'>1,573</td><td class='num'>14.0s</td><td class='cap'>Can I tell you something scary. Well that's the SADDEST part about being hurt too many tim</td><td><a href='https://www.instagram.com/reel/DYhjtMtkhc-/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>39</td><td>2026-05-25</td><td class='num'><b>52</b></td><td class='num'>41.0%</td><td class='num'>8.5</td><td class='num'>25</td><td class='num'>2,944</td><td class='num'>24.9s</td><td class='cap'>The Bible is so clear on one thing: do not look back. Not at the old relationship, not at</td><td><a href='https://www.instagram.com/reel/DYxM9oFEcf5/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>40</td><td>2026-06-15</td><td class='num'><b>51</b></td><td class='num'>36.2%</td><td class='num'>4.6</td><td class='num'>13</td><td class='num'>2,847</td><td class='num'>18.0s</td><td class='cap'>There is a massive difference between having healthy standards and just hoarding a checkli</td><td><a href='https://www.instagram.com/reel/DZmjaczFCPZ/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>41</td><td>2026-05-26</td><td class='num'><b>51</b></td><td class='num'>36.8%</td><td class='num'>4.9</td><td class='num'>15</td><td class='num'>3,084</td><td class='num'>15.1s</td><td class='cap'>Being attractive and still having the self-control to not sleep around. That is elite, bec</td><td><a href='https://www.instagram.com/reel/DYzDhAWCItP/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>42</td><td>2026-06-17</td><td class='num'><b>50</b></td><td class='num'>35.1%</td><td class='num'>3.5</td><td class='num'>10</td><td class='num'>2,856</td><td class='num'>39.0s</td><td class='cap'>Before you believe the worst thing that your fear is telling you about your life, listen t</td><td><a href='https://www.instagram.com/reel/DZrelsHjGpp/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>43</td><td>2026-06-30</td><td class='num'><b>49</b></td><td class='num'>34.5%</td><td class='num'>3.0</td><td class='num'>9</td><td class='num'>3,018</td><td class='num'>11.5s</td><td class='cap'>I made a list of places I'm not going anymore.</td><td><a href='https://www.instagram.com/reel/DaONPxXAC9v/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>44</td><td>2026-07-06</td><td class='num'><b>49</b></td><td class='num'>37.9%</td><td class='num'>5.0</td><td class='num'>8</td><td class='num'>1,608</td><td class='num'>18.0s</td><td class='cap'>I don't drink. I don't smoke. I don't get drunk at the weekend in bars or in a club. I don</td><td><a href='https://www.instagram.com/reel/DadQgzYDAu5/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>45</td><td>2026-05-20</td><td class='num'><b>48</b></td><td class='num'>35.8%</td><td class='num'>3.6</td><td class='num'>6</td><td class='num'>1,647</td><td class='num'>19.8s</td><td class='cap'>Sex is supposed to be the closest you'll ever get to someone's soul, and y'all turned that</td><td><a href='https://www.instagram.com/reel/DYjmzHaml9m/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>46</td><td>2026-07-07</td><td class='num'><b>48</b></td><td class='num'>41.8%</td><td class='num'>8.2</td><td class='num'>13</td><td class='num'>1,581</td><td class='num'>18.2s</td><td class='cap'>I unfriend people. I cut people out of my life very fast. Just ask my only aunt and know i</td><td><a href='https://www.instagram.com/reel/DaftSzcEvDJ/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>47</td><td>2026-04-27</td><td class='num'><b>47</b></td><td class='num'>32.0%</td><td class='num'>1.8</td><td class='num'>1</td><td class='num'>562</td><td class='num'>12.5s</td><td class='cap'>Your body knows before your mind does. That racing heart the shallow breath, the knot in y</td><td><a href='https://www.instagram.com/reel/DXpB2JyHBk7/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>48</td><td>2026-05-21</td><td class='num'><b>47</b></td><td class='num'>34.5%</td><td class='num'>2.7</td><td class='num'>5</td><td class='num'>1,850</td><td class='num'>17.7s</td><td class='cap'>Before you sleep with them, ask them this one question: 'How do you look at sex?'. #Scarre</td><td><a href='https://www.instagram.com/reel/DYmLiYelIi-/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>49</td><td>2026-07-05</td><td class='num'><b>47</b></td><td class='num'>42.6%</td><td class='num'>8.5</td><td class='num'>16</td><td class='num'>1,886</td><td class='num'>9.7s</td><td class='cap'>Never treat a man better than he treats you. I don't care how much you love him. I don't c</td><td><a href='https://www.instagram.com/reel/DaarQGGCPGc/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>50</td><td>2026-06-01</td><td class='num'><b>46</b></td><td class='num'>30.2%</td><td class='num'>0.9</td><td class='num'>6</td><td class='num'>7,052</td><td class='num'>7.7s</td><td class='cap'>Sorry for texting back instantly — my phone was in my hand. I’m mature and actually like y</td><td><a href='https://www.instagram.com/reel/DZCL2xkMB-3/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>51</td><td>2026-06-13</td><td class='num'><b>44</b></td><td class='num'>32.2%</td><td class='num'>1.4</td><td class='num'>5</td><td class='num'>3,643</td><td class='num'>15.6s</td><td class='cap'>You don't ever put me in a position where I can show you just how cold my heart can really</td><td><a href='https://www.instagram.com/reel/DZhZ0hAEfNF/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>52</td><td>2026-06-18</td><td class='num'><b>44</b></td><td class='num'>41.5%</td><td class='num'>5.7</td><td class='num'>15</td><td class='num'>2,617</td><td class='num'>17.7s</td><td class='cap'>You're picking the person who's going to be with you on the worst day of your life. That's</td><td><a href='https://www.instagram.com/reel/DZuKl0jDdrB/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>53</td><td>2026-06-14</td><td class='num'><b>40</b></td><td class='num'>42.3%</td><td class='num'>5.3</td><td class='num'>17</td><td class='num'>3,219</td><td class='num'>18.5s</td><td class='cap'>Sit down and listen. No matter the economy of the jungle, a lion never ever eats grass.</td><td><a href='https://www.instagram.com/reel/DZj-nj7j7Yx/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>54</td><td>2026-07-02</td><td class='num'><b>38</b></td><td class='num'>41.0%</td><td class='num'>4.4</td><td class='num'>12</td><td class='num'>2,726</td><td class='num'>17.9s</td><td class='cap'>You need a minimum of three heartbreaks to be fully independent. The first one breaks you</td><td><a href='https://www.instagram.com/reel/DaS9cKblMtL/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>55</td><td>2026-06-23</td><td class='num'><b>33</b></td><td class='num'>43.8%</td><td class='num'>4.6</td><td class='num'>16</td><td class='num'>3,470</td><td class='num'>19.2s</td><td class='cap'>Don’t ignore the red flags just because the chemistry is good. If they can’t answer these</td><td><a href='https://www.instagram.com/reel/DZ7pwGlAISA/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>56</td><td>2026-05-04</td><td class='num'><b>31</b></td><td class='num'>47.8%</td><td class='num'>4.9</td><td class='num'>3</td><td class='num'>607</td><td class='num'>10.3s</td><td class='cap'>The person you're "trying to save"...</td><td><a href='https://www.instagram.com/reel/DX6Mp2xCYn0/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>57</td><td>2026-06-19</td><td class='num'><b>28</b></td><td class='num'>44.9%</td><td class='num'>3.9</td><td class='num'>10</td><td class='num'>2,548</td><td class='num'>14.2s</td><td class='cap'>How do you change people who don't want to be changed? I've been pouring everything I am i</td><td><a href='https://www.instagram.com/reel/DZw2mLeAUT4/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>58</td><td>2026-05-22</td><td class='num'><b>27</b></td><td class='num'>39.4%</td><td class='num'>1.6</td><td class='num'>3</td><td class='num'>1,900</td><td class='num'>12.2s</td><td class='cap'>My problems require God. Your problems require a group chat. #ScarredTruth</td><td><a href='https://www.instagram.com/reel/DYowZXdjNV1/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>59</td><td>2026-07-09</td><td class='num'><b>27</b></td><td class='num'>41.9%</td><td class='num'>2.9</td><td class='num'>2</td><td class='num'>690</td><td class='num'>13.7s</td><td class='cap'>Starting over is not falling behind. You want doors to open? Then become the key.</td><td><a href='https://www.instagram.com/reel/Dak5gwVgO2r/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>60</td><td>2026-06-01</td><td class='num'><b>27</b></td><td class='num'>42.9%</td><td class='num'>3.3</td><td class='num'>12</td><td class='num'>3,657</td><td class='num'>14.4s</td><td class='cap'>When the door in front of you that you thought you were going to walk through slams in you</td><td><a href='https://www.instagram.com/reel/DZCgTMRFeVX/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>61</td><td>2026-05-24</td><td class='num'><b>25</b></td><td class='num'>46.5%</td><td class='num'>3.5</td><td class='num'>8</td><td class='num'>2,309</td><td class='num'>15.0s</td><td class='cap'>Honesty might cost you your current comfort zone, but pretending will cost you your entire</td><td><a href='https://www.instagram.com/reel/DYt5-TznXbt/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>62</td><td>2026-07-08</td><td class='num'><b>23</b></td><td class='num'>38.4%</td><td class='num'>0.0</td><td class='num'>0</td><td class='num'>880</td><td class='num'>18.7s</td><td class='cap'>If you're in a waiting season, this is for you. Okay, I was shocked when I found this out.</td><td><a href='https://www.instagram.com/reel/DaiSFJXlTeV/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>63</td><td>2026-05-30</td><td class='num'><b>23</b></td><td class='num'>43.2%</td><td class='num'>2.7</td><td class='num'>10</td><td class='num'>3,725</td><td class='num'>9.6s</td><td class='cap'>Some people need a reason to feel at peace. I just needed the sea and a coffee.</td><td><a href='https://www.instagram.com/reel/DY9WsCejYlA/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>64</td><td>2026-05-06</td><td class='num'><b>23</b></td><td class='num'>58.2%</td><td class='num'>4.2</td><td class='num'>3</td><td class='num'>707</td><td class='num'>11.4s</td><td class='cap'>Stop arguing. Your SILENCE is winning.</td><td><a href='https://www.instagram.com/reel/DX-fIWzjAs3/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>65</td><td>2026-04-29</td><td class='num'><b>22</b></td><td class='num'>38.7%</td><td class='num'>0.0</td><td class='num'>0</td><td class='num'>421</td><td class='num'>8.7s</td><td class='cap'>Whatever it is — ignore it.</td><td><a href='https://www.instagram.com/reel/DXtUfRhj907/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>66</td><td>2026-04-29</td><td class='num'><b>20</b></td><td class='num'>40.5%</td><td class='num'>0.0</td><td class='num'>0</td><td class='num'>589</td><td class='num'>6.3s</td><td class='cap'>Just to be clear.</td><td><a href='https://www.instagram.com/reel/DXuLWy-AY7F/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>67</td><td>2026-05-15</td><td class='num'><b>20</b></td><td class='num'>43.6%</td><td class='num'>2.1</td><td class='num'>3</td><td class='num'>1,415</td><td class='num'>8.1s</td><td class='cap'>Can you just be your weird self?</td><td><a href='https://www.instagram.com/reel/DYXmuO6CSwF/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>68</td><td>2026-04-28</td><td class='num'><b>18</b></td><td class='num'>40.7%</td><td class='num'>0.0</td><td class='num'>0</td><td class='num'>753</td><td class='num'>8.2s</td><td class='cap'>I read this quote and it stopped me cold.</td><td><a href='https://www.instagram.com/reel/DXrmj29lWK2/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>69</td><td>2026-05-17</td><td class='num'><b>18</b></td><td class='num'>41.7%</td><td class='num'>0.5</td><td class='num'>1</td><td class='num'>1,828</td><td class='num'>7.7s</td><td class='cap'>I just heard somebody say. #ScarredTruth</td><td><a href='https://www.instagram.com/reel/DYbc5wZknQZ/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>70</td><td>2026-05-12</td><td class='num'><b>17</b></td><td class='num'>58.7%</td><td class='num'>3.0</td><td class='num'>3</td><td class='num'>985</td><td class='num'>9.5s</td><td class='cap'>You can pass the pain down or absorb it. I almost did.</td><td><a href='https://www.instagram.com/reel/DYN9jI2mY91/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>71</td><td>2026-05-08</td><td class='num'><b>11</b></td><td class='num'>51.2%</td><td class='num'>1.3</td><td class='num'>1</td><td class='num'>799</td><td class='num'>9.0s</td><td class='cap'>Stop trying to earn love.</td><td><a href='https://www.instagram.com/reel/DYDot5kDxRn/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>72</td><td>2026-05-01</td><td class='num'><b>11</b></td><td class='num'>51.3%</td><td class='num'>1.4</td><td class='num'>1</td><td class='num'>700</td><td class='num'>7.6s</td><td class='cap'>Stop begging for love.</td><td><a href='https://www.instagram.com/reel/DXxnFQaEvtS/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>73</td><td>2026-04-30</td><td class='num'><b>11</b></td><td class='num'>57.5%</td><td class='num'>1.7</td><td class='num'>1</td><td class='num'>601</td><td class='num'>6.5s</td><td class='cap'>You want to reach out. Stop.</td><td><a href='https://www.instagram.com/reel/DXv5OPNEgb8/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>74</td><td>2026-05-05</td><td class='num'><b>8</b></td><td class='num'>47.6%</td><td class='num'>0.0</td><td class='num'>0</td><td class='num'>621</td><td class='num'>10.7s</td><td class='cap'>You may not agree with this.</td><td><a href='https://www.instagram.com/reel/DX9oIhzFSe-/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>75</td><td>2026-05-06</td><td class='num'><b>7</b></td><td class='num'>48.2%</td><td class='num'>0.0</td><td class='num'>0</td><td class='num'>676</td><td class='num'>7.9s</td><td class='cap'>You don't scroll because you're bored.</td><td><a href='https://www.instagram.com/reel/DX_WJf2D_50/' target='_blank'>&#8599;</a></td></tr>
+<tr><td class='num'>76</td><td>2026-04-30</td><td class='num'><b>5</b></td><td class='num'>53.0%</td><td class='num'>0.0</td><td class='num'>0</td><td class='num'>492</td><td class='num'>8.7s</td><td class='cap'>Stop calling basic effort a green flag.</td><td><a href='https://www.instagram.com/reel/DXvCStRkqSZ/' target='_blank'>&#8599;</a></td></tr>
+    </table>
+    </div>
+  </details>
+
+  <details><summary>&#9654; How this was measured</summary>
+    <p style="font-size:14px">Instagram added <code>reels_skip_rate</code> to its Graph API in Dec 2025: &ldquo;the percentage
+    of views from people who skipped during the first 3 seconds&hellip; divided by the number of initial views.&rdquo;
+    Pulled 2026-07-10 for every reel on the account via the existing engage credentials (read-only, free).
+    Watch times come from <code>ig_reels_avg_watch_time</code>. Spoken openers come from matching each reel back to its
+    yt-zane scene script; where no match was found the card falls back to the caption's first line and says so.
+    Benchmarks: Retensis 2026 skip-rate benchmark report.</p>
+  </details>
+</div>
+<script>
+const PTS = [{"d": "2026-04-11", "s": 19.3, "v": 804, "g": "best", "sr": 3.7, "sc": 70, "c": "I don\u2019t care how stupid it sounds, you need to hear this. Wh"}, {"d": "2026-04-27", "s": 32.0, "v": 562, "g": "mid", "sr": 1.8, "sc": 47, "c": "Your body knows before your mind does. That racing heart the"}, {"d": "2026-04-28", "s": 40.7, "v": 753, "g": "worst", "sr": 0.0, "sc": 18, "c": "I read this quote and it stopped me cold."}, {"d": "2026-04-29", "s": 38.7, "v": 421, "g": "worst", "sr": 0.0, "sc": 22, "c": "Whatever it is \u2014 ignore it."}, {"d": "2026-04-29", "s": 40.5, "v": 589, "g": "worst", "sr": 0.0, "sc": 20, "c": "Just to be clear."}, {"d": "2026-04-30", "s": 57.5, "v": 601, "g": "worst", "sr": 1.7, "sc": 11, "c": "You want to reach out. Stop."}, {"d": "2026-04-30", "s": 53.0, "v": 492, "g": "worst", "sr": 0.0, "sc": 5, "c": "Stop calling basic effort a green flag."}, {"d": "2026-05-01", "s": 51.3, "v": 700, "g": "worst", "sr": 1.4, "sc": 11, "c": "Stop begging for love."}, {"d": "2026-05-02", "s": 40.6, "v": 497, "g": "mid", "sr": 12.1, "sc": 62, "c": "It takes ZERO ENERGY to be you."}, {"d": "2026-05-04", "s": 47.8, "v": 607, "g": "mid", "sr": 4.9, "sc": 31, "c": "The person you're \"trying to save\"..."}, {"d": "2026-05-05", "s": 47.6, "v": 621, "g": "worst", "sr": 0.0, "sc": 8, "c": "You may not agree with this."}, {"d": "2026-05-06", "s": 58.2, "v": 707, "g": "worst", "sr": 4.2, "sc": 23, "c": "Stop arguing. Your SILENCE is winning."}, {"d": "2026-05-06", "s": 48.2, "v": 676, "g": "worst", "sr": 0.0, "sc": 7, "c": "You don't scroll because you're bored."}, {"d": "2026-05-08", "s": 51.2, "v": 799, "g": "worst", "sr": 1.3, "sc": 11, "c": "Stop trying to earn love."}, {"d": "2026-05-12", "s": 58.7, "v": 985, "g": "worst", "sr": 3.0, "sc": 17, "c": "You can pass the pain down or absorb it. I almost did."}, {"d": "2026-05-15", "s": 43.6, "v": 1415, "g": "worst", "sr": 2.1, "sc": 20, "c": "Can you just be your weird self?"}, {"d": "2026-05-16", "s": 33.5, "v": 1500, "g": "best", "sr": 8.7, "sc": 72, "c": "The best person in your life. #ScarredTruth"}, {"d": "2026-05-16", "s": 28.2, "v": 1724, "g": "best", "sr": 5.2, "sc": 72, "c": "I need you all to repeat after me. CONTROL. ALT. DELETE. CON"}, {"d": "2026-05-17", "s": 41.7, "v": 1828, "g": "worst", "sr": 0.5, "sc": 18, "c": "I just heard somebody say. #ScarredTruth"}, {"d": "2026-05-18", "s": 30.4, "v": 557386, "g": "best", "sr": 20.9, "sc": 88, "c": "Oh, I forgave you. I just don't want you near me anymore. Pe"}, {"d": "2026-05-19", "s": 29.2, "v": 1573, "g": "mid", "sr": 1.9, "sc": 54, "c": "Can I tell you something scary. Well that's the SADDEST part"}, {"d": "2026-05-20", "s": 35.8, "v": 1647, "g": "mid", "sr": 3.6, "sc": 48, "c": "Sex is supposed to be the closest you'll ever get to someone"}, {"d": "2026-05-21", "s": 34.5, "v": 1850, "g": "mid", "sr": 2.7, "sc": 47, "c": "Before you sleep with them, ask them this one question: 'How"}, {"d": "2026-05-22", "s": 39.4, "v": 1900, "g": "worst", "sr": 1.6, "sc": 27, "c": "My problems require God. Your problems require a group chat."}, {"d": "2026-05-23", "s": 35.5, "v": 2899, "g": "best", "sr": 11.7, "sc": 73, "c": "Once you taste a drama-free life, your tolerance for BS drop"}, {"d": "2026-05-24", "s": 46.5, "v": 2309, "g": "worst", "sr": 3.5, "sc": 25, "c": "Honesty might cost you your current comfort zone, but preten"}, {"d": "2026-05-25", "s": 41.0, "v": 2944, "g": "mid", "sr": 8.5, "sc": 52, "c": "The Bible is so clear on one thing: do not look back. Not at"}, {"d": "2026-05-26", "s": 36.8, "v": 3084, "g": "mid", "sr": 4.9, "sc": 51, "c": "Being attractive and still having the self-control to not sl"}, {"d": "2026-05-27", "s": 38.9, "v": 2942, "g": "mid", "sr": 8.5, "sc": 56, "c": "I just read something called the Law of Assumption, and it c"}, {"d": "2026-05-28", "s": 36.0, "v": 3077, "g": "mid", "sr": 8.1, "sc": 62, "c": "If you've ever wondered why having more doesn't make people "}, {"d": "2026-05-28", "s": 27.2, "v": 5379, "g": "mid", "sr": 2.2, "sc": 60, "c": "People aren\u2019t attracted to a built physique because of how i"}, {"d": "2026-05-29", "s": 36.0, "v": 1097825, "g": "mid", "sr": 5.7, "sc": 57, "c": "If a text can take her, she was never yours. I want someone "}, {"d": "2026-05-30", "s": 28.0, "v": 3292, "g": "mid", "sr": 2.1, "sc": 57, "c": "It doesn't make sense to continue wanting something if you'r"}, {"d": "2026-05-30", "s": 43.2, "v": 3725, "g": "worst", "sr": 2.7, "sc": 23, "c": "Some people need a reason to feel at peace. I just needed th"}, {"d": "2026-05-31", "s": 32.6, "v": 4097, "g": "best", "sr": 11.2, "sc": 77, "c": "You'll never complain again after I read you this quote. If "}, {"d": "2026-06-01", "s": 30.2, "v": 7052, "g": "mid", "sr": 0.9, "sc": 46, "c": "Sorry for texting back instantly \u2014 my phone was in my hand. "}, {"d": "2026-06-01", "s": 42.9, "v": 3657, "g": "worst", "sr": 3.3, "sc": 27, "c": "When the door in front of you that you thought you were goin"}, {"d": "2026-06-02", "s": 37.5, "v": 6665, "g": "best", "sr": 12.0, "sc": 68, "c": "Respectfully, I don't go above and beyond for people anymore"}, {"d": "2026-06-03", "s": 20.8, "v": 4908, "g": "mid", "sr": 1.0, "sc": 55, "c": "I've been sick in Cape Town for the last couple of days, and"}, {"d": "2026-06-04", "s": 28.1, "v": 4501, "g": "best", "sr": 4.0, "sc": 66, "c": "Be very careful if you had an amazing weekend with someone a"}, {"d": "2026-06-05", "s": 30.2, "v": 4728, "g": "best", "sr": 15.0, "sc": 88, "c": "Do you want to know the secret to never worrying again? Here"}, {"d": "2026-06-06", "s": 27.3, "v": 6111, "g": "mid", "sr": 2.9, "sc": 62, "c": "I love when people are saying ooooo it's always about money "}, {"d": "2026-06-07", "s": 35.2, "v": 6476, "g": "mid", "sr": 6.9, "sc": 64, "c": "if you intentionally delay your replies just to play mind ga"}, {"d": "2026-06-08", "s": 23.4, "v": 4620, "g": "best", "sr": 7.1, "sc": 82, "c": "I don't have the energy anymore to be anything other than wh"}, {"d": "2026-06-09", "s": 29.6, "v": 4501, "g": "best", "sr": 7.6, "sc": 76, "c": "Ladies, you need to be on the lookout for great green flags."}, {"d": "2026-06-10", "s": 31.3, "v": 4295, "g": "best", "sr": 11.9, "sc": 82, "c": "Every part of your life is designed to test you to see if yo"}, {"d": "2026-06-11", "s": 32.3, "v": 8159, "g": "best", "sr": 11.9, "sc": 80, "c": "If they're already calling you the problem, then be the prob"}, {"d": "2026-06-12", "s": 27.4, "v": 4655, "g": "best", "sr": 4.5, "sc": 70, "c": "My problem is I don't want to date people. I want to date my"}, {"d": "2026-06-13", "s": 32.2, "v": 3643, "g": "mid", "sr": 1.4, "sc": 44, "c": "You don't ever put me in a position where I can show you jus"}, {"d": "2026-06-14", "s": 42.3, "v": 3219, "g": "mid", "sr": 5.3, "sc": 40, "c": "Sit down and listen. No matter the economy of the jungle, a "}, {"d": "2026-06-15", "s": 36.2, "v": 2847, "g": "mid", "sr": 4.6, "sc": 51, "c": "There is a massive difference between having healthy standar"}, {"d": "2026-06-17", "s": 35.1, "v": 2856, "g": "mid", "sr": 3.5, "sc": 50, "c": "Before you believe the worst thing that your fear is telling"}, {"d": "2026-06-18", "s": 41.5, "v": 2617, "g": "mid", "sr": 5.7, "sc": 44, "c": "You're picking the person who's going to be with you on the "}, {"d": "2026-06-19", "s": 44.9, "v": 2548, "g": "worst", "sr": 3.9, "sc": 28, "c": "How do you change people who don't want to be changed? I've "}, {"d": "2026-06-20", "s": 29.6, "v": 2576, "g": "best", "sr": 9.3, "sc": 82, "c": "After years of painstaking research, I\u2019ve found the key to j"}, {"d": "2026-06-21", "s": 39.3, "v": 3021, "g": "mid", "sr": 8.9, "sc": 58, "c": "One of the most tragic stories I hear from my clients too of"}, {"d": "2026-06-22", "s": 38.0, "v": 4832, "g": "best", "sr": 29.0, "sc": 71, "c": "This will probably get me canceled, but it's the truth, so h"}, {"d": "2026-06-23", "s": 43.8, "v": 3470, "g": "mid", "sr": 4.6, "sc": 33, "c": "Don\u2019t ignore the red flags just because the chemistry is goo"}, {"d": "2026-06-25", "s": 35.5, "v": 4393, "g": "mid", "sr": 6.1, "sc": 61, "c": "One of my favorite phrases is: 'Don't make your problems my "}, {"d": "2026-06-25", "s": 32.7, "v": 3554, "g": "mid", "sr": 5.3, "sc": 63, "c": "I need you to lock in. I need you to lock in because missing"}, {"d": "2026-06-26", "s": 30.2, "v": 4969, "g": "mid", "sr": 4.4, "sc": 63, "c": "She's not a gold digger just because she wants you to pay fo"}, {"d": "2026-06-27", "s": 30.5, "v": 4765, "g": "best", "sr": 9.4, "sc": 79, "c": "I date to die together, so leave me alone if you think other"}, {"d": "2026-06-27", "s": 35.3, "v": 308523, "g": "best", "sr": 16.7, "sc": 78, "c": "Somebody did you wrong. Now you're up at night, planning wha"}, {"d": "2026-06-28", "s": 26.2, "v": 4578, "g": "best", "sr": 11.4, "sc": 90, "c": "No offense, but if I would have known how everything would t"}, {"d": "2026-06-29", "s": 37.8, "v": 5014, "g": "best", "sr": 14.0, "sc": 69, "c": "Ask a man what he thinks a good woman is, and he'll describe"}, {"d": "2026-06-30", "s": 36.4, "v": 2625, "g": "mid", "sr": 11.0, "sc": 66, "c": "I made this for the days when the noise in your head gets a "}, {"d": "2026-06-30", "s": 34.5, "v": 3018, "g": "mid", "sr": 3.0, "sc": 49, "c": "I made a list of places I'm not going anymore."}, {"d": "2026-07-01", "s": 35.9, "v": 4845, "g": "mid", "sr": 8.7, "sc": 66, "c": "Listen, if a man can ignore you for an entire day like you d"}, {"d": "2026-07-02", "s": 41.0, "v": 2726, "g": "mid", "sr": 4.4, "sc": 38, "c": "You need a minimum of three heartbreaks to be fully independ"}, {"d": "2026-07-03", "s": 42.8, "v": 2106, "g": "mid", "sr": 27.1, "sc": 59, "c": "If a person laughs too much at silly things, deep inside the"}, {"d": "2026-07-04", "s": 36.8, "v": 2763, "g": "mid", "sr": 6.5, "sc": 56, "c": "See, this is the problem: you can't have it both ways. You c"}, {"d": "2026-07-05", "s": 42.6, "v": 1886, "g": "mid", "sr": 8.5, "sc": 47, "c": "Never treat a man better than he treats you. I don't care ho"}, {"d": "2026-07-06", "s": 37.9, "v": 1608, "g": "mid", "sr": 5.0, "sc": 49, "c": "I don't drink. I don't smoke. I don't get drunk at the weeke"}, {"d": "2026-07-07", "s": 41.8, "v": 1581, "g": "mid", "sr": 8.2, "sc": 48, "c": "I unfriend people. I cut people out of my life very fast. Ju"}, {"d": "2026-07-08", "s": 38.4, "v": 880, "g": "worst", "sr": 0.0, "sc": 23, "c": "If you're in a waiting season, this is for you. Okay, I was "}, {"d": "2026-07-09", "s": 41.9, "v": 690, "g": "worst", "sr": 2.9, "sc": 27, "c": "Starting over is not falling behind. You want doors to open?"}];
+const MED = 36.6;
+(function(){
+  const svg = document.getElementById('chart'), tip = document.getElementById('tip');
+  const W=1000, H=360, L=52, R=16, T=14, B=44;
+  const dates = PTS.map(p=>new Date(p.d+'T00:00:00Z').getTime());
+  const x0=Math.min(...dates), x1=Math.max(...dates);
+  const ymax=65;
+  const X=t=>L+(t-x0)/(x1-x0)*(W-L-R);
+  const Y=s=>T+(1-s/ymax)*(H-T-B);
+  const col={best:'#0ca30c',worst:'#d03b3b',mid:'#3987e5'};
+  let g='';
+  for(let s=0;s<=60;s+=10){
+    g+=`<line x1="${L}" y1="${Y(s)}" x2="${W-R}" y2="${Y(s)}" stroke="#2c2c2a" stroke-width="1"/>`;
+    g+=`<text x="${L-8}" y="${Y(s)+4}" fill="#898781" font-size="11" text-anchor="end">${s}%</text>`;
+  }
+  const months=[['2026-04-15','Apr'],['2026-05-01','May'],['2026-06-01','Jun'],['2026-07-01','Jul']];
+  months.forEach(([d,lab])=>{
+    const t=new Date(d+'T00:00:00Z').getTime(); if(t<x0||t>x1) return;
+    g+=`<text x="${X(t)}" y="${H-B+22}" fill="#898781" font-size="11" text-anchor="middle">${lab}</text>`;
+  });
+  g+=`<line x1="${L}" y1="${Y(MED)}" x2="${W-R}" y2="${Y(MED)}" stroke="#898781" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+  g+=`<line x1="${L}" y1="${Y(0)}" x2="${W-R}" y2="${Y(0)}" stroke="#383835" stroke-width="1.5"/>`;
+  PTS.forEach((p,i)=>{
+    const t=new Date(p.d+'T00:00:00Z').getTime();
+    const r = p.g==='mid'?4.5:6;
+    const ring = p.g==='mid'?'':`stroke="#1a1a19" stroke-width="2"`;
+    g+=`<circle data-i="${i}" cx="${X(t)}" cy="${Y(p.s)}" r="${r}" fill="${col[p.g]}" ${ring} opacity="${p.g==='mid'?0.55:1}"/>`;
+  });
+  svg.innerHTML=g;
+  svg.addEventListener('mousemove',e=>{
+    const c=e.target.closest('circle'); if(!c){tip.style.display='none';return;}
+    const p=PTS[+c.dataset.i];
+    tip.innerHTML=`<b>score ${p.sc}</b> &middot; ${p.s.toFixed(1)}% skipped &middot; ${p.sr}/1k shares &middot; ${p.v.toLocaleString()} views<br><span class="t2">${p.d} &middot; ${p.c}&hellip;</span>`;
+    tip.style.display='block';
+    tip.style.left=Math.min(e.clientX+14,innerWidth-280)+'px';
+    tip.style.top=(e.clientY+14)+'px';
+  });
+  svg.addEventListener('mouseleave',()=>tip.style.display='none');
+})();
+</script>
+</html>
